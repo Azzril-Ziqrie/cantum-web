@@ -34,7 +34,7 @@
   .box + .box::before { content: ":"; position: absolute; left: -.2em; top: -.04em; line-height: 1; opacity: .45; font-family: Display, system-ui, sans-serif; }
   .box[hidden] + .box::before { content: none; }
   .done { font-size: min(8vw, 15vh); line-height: 1; margin-top: 5vh; text-wrap: balance; }
-  footer { position: absolute !important; bottom: 2vh; left: 0; right: 0; font-size: .95rem; font-weight: 600; }
+  footer { position: fixed; bottom: 2vh; left: 0; right: clamp(320px, 33vw, 640px); text-align: center; font-size: .95rem; font-weight: 600; }
   footer a { color: inherit; font-weight: 800; }
   aside { min-height: 0; display: flex; flex-direction: column; position: relative; padding: 3vh 2vw; gap: 2.4vh; text-shadow: 0 2px 14px rgba(0,0,0,.75); }
   .scan { display: flex; align-items: center; gap: 1.4vw; }
@@ -62,18 +62,30 @@
   @keyframes boom { from { opacity: 0; scale: .2; } }
   @keyframes pulse { to { scale: 1.06; } }
   @media (prefers-reduced-motion: reduce) { body.party .done { animation: none; } }
+  @media (max-width: 800px) { #fs { display: none; } }
   button { position: absolute !important; left: 14px; top: 14px; padding: 8px 14px; cursor: pointer; font: inherit; font-size: .8rem; color: var(--cream); background: none; border: 1.5px solid; border-radius: 99px; opacity: .5; }
   button:hover, button:focus-visible { opacity: 1; }
   :fullscreen button { display: none; }
+  .write { display: none; }
   @media (max-width: 800px) {
-    body { height: auto; overflow: auto; grid-template-columns: 1fr; }
-    main { min-height: 75dvh; padding-bottom: 60px; }
-    .logo { width: 56vw; }
-    h1 { font-size: 6vw; }
-    .box, .clock.four .box { font-size: 17vw; }
-    .clock.four .box { font-size: 14vw; }
-    aside { padding: 24px 16px; }
-    .scan img { width: 120px; } h2 { font-size: 1.5rem; } .scan p, .wishes li { font-size: 1rem; }
+    body { height: auto; min-height: 100dvh; overflow: auto; display: flex; flex-direction: column; }
+    main { overflow: visible; padding: 56px 16px 16px; justify-content: flex-start; }
+    .rays { display: none; }
+    .logo { width: 52vw; max-width: 260px; }
+    h1 { margin: 28px 0 8px; font-size: 6.5vw; }
+    .clock { gap: 5vw; }
+    .box, .clock.four .box { font-size: 21vw; }
+    .clock.four { gap: 4vw; } .clock.four .box { font-size: 15vw; }
+    .lbl { font-size: .95rem; }
+    .done { font-size: 12vw; margin-top: 28px; }
+    footer { position: static; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    aside { flex: 1; padding: 8px 20px calc(24px + env(safe-area-inset-bottom)); gap: 20px; }
+    .scan { flex-direction: column; text-align: center; gap: 0; }
+    .scan img, .scan p, h2 { display: none; }
+    .write { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border-radius: 99px; background: var(--cream); color: var(--deep); font-weight: 800; text-decoration: none; text-shadow: none; }
+    .wishes { flex: none; height: 38dvh; }
+    .wishes li { font-size: 1.0625rem; gap: 12px; }
+    footer a { display: inline-block; padding: 12px 4px; }
   }
 </style>
 </head>
@@ -91,7 +103,6 @@
     <div class="box"><span class="num" id="s">00</span><span class="lbl">Seconds</span></div>
   </div>
   <p class="done" id="done" hidden></p>
-  <footer>Development by <a href="https://cantum-studio.site/" target="_blank" rel="noopener">Cantum Studio</a></footer>
   <button type="button" id="fs">Full screen</button>
 </main>
 <aside>
@@ -101,9 +112,11 @@
       <h2>Your wish for 2027?</h2>
       <p>Scan, write, and see your name pop up here.</p>
     </div>
+    <a class="write" href="isi.html">Write Your Wish</a>
   </div>
   <ul class="wishes" id="wishes" aria-live="polite"></ul>
 </aside>
+<footer>Development by <a href="https://cantum-studio.site/" target="_blank" rel="noopener">Cantum Studio</a></footer>
 <script>
   // ====== GANTI DI SINI ======
   const TARGET = '2027-01-01T00:00:00+07:00';   // tanggal & jam acara (+07:00 = WIB)
@@ -266,7 +279,8 @@
       stream.getVideoTracks()[0].onended = () => { $('cam').hidden = true; document.body.classList.remove('live'); setTimeout(startCam, 5000); };
     } catch (err) { console.log('kamera tidak tersedia:', err.name); }
   }
-  startCam();
+  // di HP tidak perlu kamera: itu hanya untuk layar besar
+  if (!matchMedia('(max-width: 800px)').matches) startCam();
 
   $('fs').onclick = () => document.documentElement.requestFullscreen?.();
   // layar jangan mati selama countdown ditampilkan

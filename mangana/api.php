@@ -37,8 +37,37 @@ function store(?callable $change = null): array {
     return $db;
 }
 
+// ====== anti-spam: pesan yang sama (atau nyaris sama) hanya tampil sekali ======
+// huruf kecil, tanpa spasi/tanda baca, huruf berulang diringkas: "MAKIN  RAMEEEE!!" = "makinrame"
+function fingerprint(string $s): string {
+    $s = function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s);
+    $plain = preg_replace('/(.)\1+/u', '$1', preg_replace('/[^\p{L}\p{N}]+/u', '', $s) ?? '') ?? '';
+    return $plain !== '' ? $plain : $s;   // pesan yang isinya emoji saja
+}
+function isSpam(string $name, string $text, array $earlier): bool {
+    $t = fingerprint($text);
+    $n = fingerprint($name);
+    foreach ($earlier as [$n2, $t2]) {
+        // kalimat pendek boleh sama kalau pengirimnya beda (mis. pilihan cepat "Stay healthy")
+        if ($n !== $n2 && strlen($t) < 30) continue;
+        if ($t === $t2) return true;
+        if (strlen($t) >= 30) { similar_text($t, $t2, $percent); if ($percent >= 88) return true; }
+    }
+    return false;
+}
+function withoutSpam(array $list): array {
+    $keep = $seen = [];
+    foreach ($list as $w) {
+        if (isSpam($w['name'], $w['text'], $seen)) continue;
+        $seen[] = [fingerprint($w['name']), fingerprint($w['text'])];
+        $keep[] = $w;
+    }
+    return $keep;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    out(['wishes' => array_slice(store()['list'], -200)]);
+    // spam lama ikut tersembunyi dari layar; di halaman moderasi tetap terlihat
+    out(['wishes' => array_slice(withoutSpam(store()['list']), -200)]);
 }
 
 $key = (string) ($_POST['key'] ?? '');
@@ -56,11 +85,14 @@ $name = clean((string) ($_POST['name'] ?? ''), 24);
 $text = clean((string) ($_POST['text'] ?? ''), 120);
 if ($text === '') out(['error' => 'Please write your wish.'], 422);
 if (preg_match(BLOCKED, "$name $text")) out(['error' => 'Please keep it polite.'], 422);
+if (preg_match('~https?://|www\.|([\p{L}\p{N}])\1{14,}~iu', "$name $text")) out(['error' => 'No links or keyboard mashing, please.'], 422);
 // jeda per perangkat (bukan per IP: semua tamu memakai wifi yang sama)
-if (time() - (int) ($_COOKIE['wish_at'] ?? 0) < 5) out(['error' => 'Wait a moment before sending again.'], 429);
+if (time() - (int) ($_COOKIE['wish_at'] ?? 0) < 20) out(['error' => 'Wait a moment before sending again.'], 429);
 
 store(function (array $db) use ($name, $text) {
     if (count($db['list']) >= MAX_WISHES) out(['error' => 'The wish wall is full.'], 429);
+    $earlier = array_map(fn($w) => [fingerprint($w['name']), fingerprint($w['text'])], $db['list']);
+    if (isSpam($name, $text, $earlier)) out(['error' => 'That wish is already on the screen. Try writing your own!'], 409);
     $db['list'][] = ['id' => ++$db['seq'], 'name' => $name, 'text' => $text];
     return $db;
 });

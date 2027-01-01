@@ -5,12 +5,15 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PayController;
 use App\Http\Controllers\PromoController;
+use App\Http\Controllers\PwaManifestController;
+use App\Http\Controllers\Staff\BranchSwitchController;
 use App\Http\Controllers\Staff\DashboardController;
 use App\Http\Controllers\Staff\LoginController;
 use App\Http\Controllers\Staff\StaffApiController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/staff');
+Route::get('/manifest.webmanifest', PwaManifestController::class)->name('pwa.manifest');
 
 // Pelanggan
 Route::get('/t/{token}', [MenuController::class, 'show'])->name('menu.show');
@@ -29,6 +32,7 @@ Route::prefix('staff')->group(function () {
 
     Route::middleware('auth')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('staff.dashboard');
+        Route::post('branch/switch', BranchSwitchController::class)->middleware('throttle:30,1')->name('staff.branch.switch');
         Route::post('logout', [LoginController::class, 'destroy'])->name('staff.logout');
 
         Route::prefix('api')->name('staff.api.')->group(function () {

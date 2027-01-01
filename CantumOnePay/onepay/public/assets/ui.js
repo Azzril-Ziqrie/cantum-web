@@ -138,4 +138,13 @@
   document.addEventListener('change', (event) => {
     if (event.target.matches('select[data-autosubmit]')) event.target.form?.submit();
   });
+
+  /* ---- PWA: daftar Service Worker & beri kabar bila koneksi putus/pulih ---- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+  window.addEventListener('offline', () => toast('Koneksi internet terputus.', { type: 'error' }));
+  window.addEventListener('online', () => toast('Koneksi internet tersambung kembali.'));
 })();

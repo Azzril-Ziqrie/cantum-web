@@ -1,6 +1,6 @@
 "use client";
 
-import type { Transaction } from "@zii/types";
+import type { Transaction } from "@onepay/types";
 import { useReducer } from "react";
 import { useTransactions } from "./useTransactions";
 

@@ -6,10 +6,10 @@ describe("Invoice PDF Generator & Email Notification Unit Tests", () => {
   const mockInvoiceData = {
     invoiceId: "inv-test-12345678",
     paidAt: new Date("2026-08-16T12:00:00Z"),
-    tenantName: "ZII Distro & Apparel Studio",
-    tenantSubdomain: "ziidistro",
+    tenantName: "OnePay Distro & Apparel Studio",
+    tenantSubdomain: "kopisenja",
     customerName: "Zaqi Owner",
-    customerEmail: "zaqi@zii.id",
+    customerEmail: "zaqi@onepay.test",
     planName: "Pro Merchant White-Label",
     planCode: "pro",
     billingCycle: "monthly",
@@ -27,7 +27,7 @@ describe("Invoice PDF Generator & Email Notification Unit Tests", () => {
     const pdfString = pdfBuffer.toString("utf-8");
     expect(pdfString).toContain("%PDF-1.4");
     expect(pdfString).toContain("%%EOF");
-    expect(pdfString).toContain("ZII POS");
+    expect(pdfString).toContain("Cantum OnePay");
     expect(pdfString).toContain("INVOICE");
     expect(pdfString).toContain("TOTAL DIBAYAR");
     expect(pdfString).toContain("Pro Merchant White-Label");
@@ -43,10 +43,10 @@ describe("Invoice PDF Generator & Email Notification Unit Tests", () => {
 
   it("should generate clean HTML email template with payment confirmation", () => {
     const html = EmailNotificationService.generateEmailHtml({
-      recipientEmail: "zaqi@zii.id",
+      recipientEmail: "zaqi@onepay.test",
       recipientName: "Zaqi Owner",
-      tenantName: "ZII Distro & Apparel Studio",
-      tenantSubdomain: "ziidistro",
+      tenantName: "OnePay Distro & Apparel Studio",
+      tenantSubdomain: "kopisenja",
       invoiceId: "inv-test-12345678",
       planName: "Pro Merchant White-Label",
       planCode: "pro",
@@ -55,20 +55,20 @@ describe("Invoice PDF Generator & Email Notification Unit Tests", () => {
       expiresAt: "2026-09-16T12:00:00Z",
     });
 
-    expect(html).toContain("ZII POS SaaS");
+    expect(html).toContain("Cantum OnePay SaaS");
     expect(html).toContain("LUNAS");
-    expect(html).toContain("ZII Distro & Apparel Studio");
-    expect(html).toContain("ziidistro.ziipos.com");
+    expect(html).toContain("OnePay Distro & Apparel Studio");
+    expect(html).toContain("kopisenja.onepay.test");
     expect(html).toContain("Pro Merchant White-Label");
   });
 
   it("should successfully dispatch email notification with PDF attachment", async () => {
     const dispatchResult =
       await EmailNotificationService.sendPaymentInvoiceEmail({
-        recipientEmail: "zaqi@zii.id",
+        recipientEmail: "zaqi@onepay.test",
         recipientName: "Zaqi Owner",
-        tenantName: "ZII Distro & Apparel Studio",
-        tenantSubdomain: "ziidistro",
+        tenantName: "OnePay Distro & Apparel Studio",
+        tenantSubdomain: "kopisenja",
         invoiceId: "inv-test-12345678",
         planName: "Pro Merchant White-Label",
         planCode: "pro",
@@ -79,8 +79,8 @@ describe("Invoice PDF Generator & Email Notification Unit Tests", () => {
       });
 
     expect(dispatchResult.sent).toBe(true);
-    expect(dispatchResult.recipient).toBe("zaqi@zii.id");
+    expect(dispatchResult.recipient).toBe("zaqi@onepay.test");
     expect(dispatchResult.subject).toContain("Konfirmasi Pembayaran");
-    expect(dispatchResult.attachmentName).toContain("Invoice_ZII_");
+    expect(dispatchResult.attachmentName).toContain("Invoice_OnePay_");
   });
 });

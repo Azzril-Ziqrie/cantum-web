@@ -37,9 +37,7 @@ export function UpgradePlanCard({
 
   // Price calculation based on cycle (10x for yearly / 2 months free)
   const displayPrice =
-    selectedCycle === "yearly" && plan.price > 0
-      ? plan.price * 10
-      : plan.price;
+    selectedCycle === "yearly" && plan.price > 0 ? plan.price * 10 : plan.price;
 
   return (
     <Card
@@ -55,7 +53,7 @@ export function UpgradePlanCard({
         <div className="absolute -top-3 left-6">
           <Badge
             variant="emerald"
-            className="text-[10px] font-extrabold uppercase px-3 py-1 shadow-xs"
+            className="text-[11px] font-extrabold uppercase px-3 py-1 shadow-xs"
           >
             Paket Kamu Saat Ini
           </Badge>
@@ -69,7 +67,7 @@ export function UpgradePlanCard({
               variant={
                 isStarterTrial ? "slate" : isCurrent ? "emerald" : "blue"
               }
-              className="text-[10px] uppercase font-bold"
+              className="text-[11px] uppercase font-bold"
             >
               {plan.code}
             </Badge>
@@ -121,7 +119,7 @@ export function UpgradePlanCard({
               <Lock className="h-4 w-4 text-slate-400" />
               <span>Khusus Toko Baru</span>
             </Button>
-            <p className="text-[10px] text-slate-400 text-center mt-1.5">
+            <p className="text-[11px] text-slate-400 text-center mt-1.5">
               Hanya berlaku 1x saat registrasi toko baru.
             </p>
           </div>

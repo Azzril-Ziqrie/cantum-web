@@ -1,6 +1,6 @@
 # Rencana Implementasi: Fitur Otentikasi (feature/auth-fullstack) 🔐
 
-Rencana kerja detail untuk mengimplementasikan otentikasi penuh di ZII POS. Tugas ini mencakup UI Login & Register, Client Auth Context (State & Session Management), serta Protected Routes Middleware pada Next.js 16.
+Rencana kerja detail untuk mengimplementasikan otentikasi penuh di Cantum OnePay. Tugas ini mencakup UI Login & Register, Client Auth Context (State & Session Management), serta Protected Routes Middleware pada Next.js 16.
 
 ---
 
@@ -97,8 +97,8 @@ Ubah berkas [api-client.ts](file:///e:/project-nextjs/zii-pos/apps/web/src/lib/a
 // Konsep implementasi di apps/web/src/lib/api-client.ts
 import { getCookie } from "./utils"; // buat fungsi pembantu pembaca cookie
 
-const token = getCookie("zii_auth_token");
-const tenantId = getCookie("zii_tenant_id") || "demo-tenant-01";
+const token = getCookie("op_auth_token");
+const tenantId = getCookie("op_tenant_id") || "demo-tenant-01";
 
 headers: {
   "Content-Type": "application/json",
@@ -126,7 +126,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
-  const token = request.cookies.get("zii_auth_token")?.value;
+  const token = request.cookies.get("op_auth_token")?.value;
   const { pathname } = request.nextUrl;
 
   // Rute yang butuh otentikasi

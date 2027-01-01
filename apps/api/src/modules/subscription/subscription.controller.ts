@@ -101,20 +101,22 @@ export class SubscriptionController {
     }
   }
 
-  static async downloadInvoicePdf(req: Request, res: Response) {
+  static async downloadInvoicePdf(req: AuthenticatedRequest, res: Response) {
     try {
       const invoiceId = req.params.invoiceId as string;
       if (!invoiceId) {
         return ApiResponse.error(res, "Invoice ID wajib disertakan", null, 400);
       }
 
-      const invoiceData =
-        await SubscriptionService.getInvoicePdfBuffer(invoiceId);
+      const invoiceData = await SubscriptionService.getInvoicePdfBuffer(
+        invoiceId,
+        req.tenantId || "",
+      );
 
       res.setHeader("Content-Type", "application/pdf");
       res.setHeader(
         "Content-Disposition",
-        `inline; filename="Invoice_ZII_${invoiceId.slice(0, 8)}.pdf"`,
+        `inline; filename="Invoice_OnePay_${invoiceId.slice(0, 8)}.pdf"`,
       );
       return res.send(invoiceData);
     } catch (error: unknown) {

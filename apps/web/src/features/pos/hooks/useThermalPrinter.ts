@@ -30,9 +30,9 @@ export function useThermalPrinter() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedType = localStorage.getItem(
-        "zii_printer_type",
+        "op_printer_type",
       ) as PrinterConnectionType;
-      const savedName = localStorage.getItem("zii_printer_name");
+      const savedName = localStorage.getItem("op_printer_name");
 
       if (savedType) setConnectionType(savedType);
       if (savedName) setDeviceName(savedName);
@@ -42,17 +42,14 @@ export function useThermalPrinter() {
   const setPrinterMode = (type: PrinterConnectionType) => {
     setConnectionType(type);
     if (typeof window !== "undefined") {
-      localStorage.setItem("zii_printer_type", type);
+      localStorage.setItem("op_printer_type", type);
     }
 
     if (type === "browser_driver") {
       setStatus("connected");
       setDeviceName("Printer 58mm (System Driver)");
       if (typeof window !== "undefined") {
-        localStorage.setItem(
-          "zii_printer_name",
-          "Printer 58mm (System Driver)",
-        );
+        localStorage.setItem("op_printer_name", "Printer 58mm (System Driver)");
       }
       toast.success("Mode Printer diubah ke Browser System Driver 58mm");
     } else if (type === "web_usb") {
@@ -92,8 +89,8 @@ export function useThermalPrinter() {
       setStatus("connected");
 
       if (typeof window !== "undefined") {
-        localStorage.setItem("zii_printer_name", connectedName);
-        localStorage.setItem("zii_printer_type", "web_bluetooth");
+        localStorage.setItem("op_printer_name", connectedName);
+        localStorage.setItem("op_printer_type", "web_bluetooth");
       }
 
       toast.success(`Berhasil terhubung dengan ${connectedName}!`);
@@ -135,12 +132,12 @@ export function useThermalPrinter() {
 
     try {
       setStatus("connecting");
-      let device = (window as any)._zii_usb_device;
+      let device = (window as any)._op_usb_device;
 
       if (!device) {
         toast.info("Mencari perangkat USB (POS-V29DD)...");
         device = await (navigator as any).usb.requestDevice({ filters: [] });
-        (window as any)._zii_usb_device = device;
+        (window as any)._op_usb_device = device;
       }
 
       if (device) {
@@ -150,8 +147,8 @@ export function useThermalPrinter() {
         setStatus("connected");
 
         if (typeof window !== "undefined") {
-          localStorage.setItem("zii_printer_name", connectedName);
-          localStorage.setItem("zii_printer_type", "web_usb");
+          localStorage.setItem("op_printer_name", connectedName);
+          localStorage.setItem("op_printer_type", "web_usb");
         }
 
         if (payloadBytes) {
@@ -205,7 +202,7 @@ export function useThermalPrinter() {
     toast.info("Menjalankan test print 58mm...");
     const sampleData = {
       merchant: {
-        name: "ZII POS STORE",
+        name: "Cantum OnePay STORE",
         address: "Jl. Merdeka Raya No. 45",
         phone: "0812-9988-7766",
         receiptFooter: "Terima kasih telah berbelanja!",

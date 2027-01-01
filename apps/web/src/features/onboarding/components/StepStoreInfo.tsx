@@ -160,7 +160,7 @@ export function StepStoreInfo({ initialData, onSubmit }: StepStoreInfoProps) {
             <Input
               id="subdomain"
               type="text"
-              placeholder="ziidistro"
+              placeholder="kopisenja"
               {...register("subdomain")}
               className={`bg-slate-50 pl-10 pr-28 transition-colors ${
                 subdomainStatus === "available"
@@ -171,7 +171,7 @@ export function StepStoreInfo({ initialData, onSubmit }: StepStoreInfoProps) {
               }`}
             />
             <span className="absolute right-3 text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md border border-emerald-200">
-              .ziipos.com
+              .onepay.test
             </span>
           </div>
 
@@ -188,7 +188,7 @@ export function StepStoreInfo({ initialData, onSubmit }: StepStoreInfoProps) {
                 <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/80">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                   <span>
-                    Subdomain <strong>{candidateSubdomain}.ziipos.com</strong>{" "}
+                    Subdomain <strong>{candidateSubdomain}.onepay.test</strong>{" "}
                     tersedia!
                   </span>
                 </div>
@@ -203,7 +203,7 @@ export function StepStoreInfo({ initialData, onSubmit }: StepStoreInfoProps) {
                 <FormHelperText>
                   Domain toko kamu nanti:{" "}
                   <span className="font-extrabold text-emerald-700">
-                    {candidateSubdomain}.ziipos.com
+                    {candidateSubdomain}.onepay.test
                   </span>
                 </FormHelperText>
               )}

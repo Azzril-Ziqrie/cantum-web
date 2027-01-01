@@ -3,7 +3,7 @@ import React from "react";
 import { OnboardingWizard } from "../../features/onboarding/components/OnboardingWizard";
 
 export const metadata: Metadata = {
-  title: "Pendaftaran Merchant — ZII POS SaaS",
+  title: "Pendaftaran Merchant — Cantum OnePay SaaS",
   description:
     "Daftarkan usaha Anda dan atur toko kasir Anda dalam 3 langkah mudah",
 };

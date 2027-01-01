@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { Product } from "@zii/types";
+import type { Product } from "@onepay/types";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { type ProductFormData, productSchema } from "../schemas/product.schema";
@@ -21,7 +21,9 @@ export function useProductForm(
       name: "",
       price: 0,
       stock: 10,
-      isService: false,
+      isService: true,
+      category: "Makanan",
+      optionsText: "",
     },
   });
 
@@ -35,13 +37,19 @@ export function useProductForm(
         price: Number(productToEdit.price),
         stock: productToEdit.stock,
         isService: productToEdit.isService,
+        category: productToEdit.category,
+        optionsText: (productToEdit.options ?? [])
+          .map((o) => `${o.name}: ${o.price}`)
+          .join("\n"),
       });
     } else {
       reset({
         name: "",
         price: 0,
         stock: 10,
-        isService: false,
+        isService: true,
+        category: "Makanan",
+        optionsText: "",
       });
     }
   }, [productToEdit, reset]);
@@ -50,8 +58,16 @@ export function useProductForm(
     const payload = {
       name: data.name.trim(),
       price: data.price,
-      stock: data.isService ? 999 : data.stock,
+      stock: data.isService ? 0 : data.stock,
       isService: data.isService,
+      category: data.category.trim(),
+      options: data.optionsText
+        .split("\n")
+        .map((line) => {
+          const [name, price] = line.split(":");
+          return { name: name.trim(), price: Number(price?.trim() || 0) };
+        })
+        .filter((o) => o.name),
     };
 
     if (isEditing && productToEdit) {

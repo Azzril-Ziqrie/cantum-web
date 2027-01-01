@@ -1,4 +1,8 @@
+export * from "./pricing";
+
 export interface Tenant {
+  taxPercent?: number;
+  servicePercent?: number;
   id: string;
   subdomain?: string | null;
   name: string;
@@ -20,6 +24,8 @@ export interface User {
 }
 
 export interface Product {
+  category: string;
+  options: ProductOption[];
   id: string;
   tenantId: string;
   name: string;
@@ -30,6 +36,8 @@ export interface Product {
 }
 
 export interface TransactionItem {
+  options?: ProductOption[];
+  note?: string | null;
   id?: string;
   transactionId?: string;
   productId: string;
@@ -40,6 +48,13 @@ export interface TransactionItem {
 }
 
 export interface Transaction {
+  orderType?: "dine_in" | "takeaway";
+  tableNumber?: string | null;
+  note?: string | null;
+  subtotal?: number;
+  serviceAmount?: number;
+  taxAmount?: number;
+  cashReceived?: number | null;
   id: string;
   tenantId: string;
   userId: string;
@@ -56,9 +71,15 @@ export interface CreateTransactionInput {
   customerName?: string;
   customerPhone?: string;
   paymentMethod: "cash" | "qris" | "transfer";
+  orderType?: "dine_in" | "takeaway";
+  tableNumber?: string;
+  note?: string;
+  cashReceived?: number;
   items: {
     productId: string;
     qty: number;
+    options?: string[];
+    note?: string;
   }[];
 }
 
@@ -181,4 +202,46 @@ export interface SubscriptionUrgencyInfo {
   daysRemaining: number;
   autoLockAt: Date | string;
   isGracePeriod: boolean;
+}
+
+export interface ProductOption {
+  name: string;
+  price: number;
+}
+
+export interface CashMovement {
+  id: string;
+  type: "in" | "out";
+  amount: number;
+  reason: string;
+  createdAt: string;
+}
+
+export interface Shift {
+  id: string;
+  userId: string;
+  userName?: string;
+  status: "open" | "closed";
+  openingCash: number;
+  openedAt: string;
+  closedAt: string | null;
+  countedCash: number | null;
+  expectedCash: number | null;
+  difference: number | null;
+  closingNote: string | null;
+  approvedByName?: string | null;
+  approvedAt: string | null;
+  movements: CashMovement[];
+}
+
+export interface ShiftReport extends Shift {
+  summary: {
+    transactionCount: number;
+    totalSales: number;
+    byMethod: Record<string, number>;
+    cashIn: number;
+    cashOut: number;
+    taxAmount: number;
+    serviceAmount: number;
+  };
 }

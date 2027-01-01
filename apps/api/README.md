@@ -1,6 +1,6 @@
-# ZII POS — Express REST API (`apps/api`) ⚡
+# Cantum OnePay — Express REST API (`apps/api`) ⚡
 
-Backend REST API untuk **ZII POS** yang berjalan secara cepat dan ringan menggunakan **TypeScript** pada **Bun Runtime**.
+Backend REST API untuk **Cantum OnePay** yang berjalan secara cepat dan ringan menggunakan **TypeScript** pada **Bun Runtime**.
 
 ---
 

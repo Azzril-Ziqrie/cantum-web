@@ -1,6 +1,6 @@
-# ZII POS — Database Package (`packages/db`) 🗄️
+# Cantum OnePay — Database Package (`packages/db`) 🗄️
 
-Paket shared database untuk **ZII POS** menggunakan **Prisma ORM v6** dan **PostgreSQL**.
+Paket shared database untuk **Cantum OnePay** menggunakan **Prisma ORM v6** dan **PostgreSQL**.
 
 ---
 

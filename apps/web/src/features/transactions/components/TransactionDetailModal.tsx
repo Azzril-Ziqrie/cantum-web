@@ -1,6 +1,6 @@
 "use client";
 
-import type { Transaction } from "@zii/types";
+import type { Transaction } from "@onepay/types";
 import { Receipt } from "lucide-react";
 import {
   Dialog,
@@ -9,6 +9,8 @@ import {
   DialogTitle,
 } from "../../../components/ui/dialog";
 import { formatRupiah } from "../../../lib/utils";
+import { lineLabel } from "../../pos/utils/cart";
+import { orderLabel, receiptRows } from "../../pos/utils/receiptRows";
 
 interface TransactionDetailModalProps {
   transaction: Transaction | null;
@@ -45,6 +47,10 @@ export function TransactionDetailModal({
                 </span>
               </div>
               <div className="flex justify-between">
+                <span className="text-slate-500">Pesanan:</span>
+                <span>{orderLabel(transaction)}</span>
+              </div>
+              <div className="flex justify-between">
                 <span className="text-slate-500">Waktu:</span>
                 <span>
                   {new Date(transaction.createdAt).toLocaleString("id-ID")}
@@ -64,9 +70,9 @@ export function TransactionDetailModal({
                   >
                     <div>
                       <p className="font-bold text-slate-800">
-                        {item.productName}
+                        {lineLabel(item)}
                       </p>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[11px] text-slate-400">
                         {item.qty}x @ {formatRupiah(Number(item.price))}
                       </p>
                     </div>
@@ -77,6 +83,13 @@ export function TransactionDetailModal({
                 ))}
               </div>
             </div>
+
+            {receiptRows(transaction).map(([label, amount]) => (
+              <div key={label} className="flex justify-between">
+                <span className="text-slate-500">{label}</span>
+                <span>{formatRupiah(amount)}</span>
+              </div>
+            ))}
 
             <div className="pt-2 border-t border-slate-200 flex justify-between items-center">
               <span className="font-bold text-slate-700">TOTAL BELANJA</span>

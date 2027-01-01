@@ -27,9 +27,8 @@ export function LicenseUrgencyBanner({
           </h4>
           <p className="text-xs text-amber-700">
             Masa aktif paket Anda tersisa{" "}
-            <span className="font-bold">{daysRemaining} hari lagi</span>.
-            Segera lakukan perpanjangan agar operasional kasir toko tidak
-            terganggu.
+            <span className="font-bold">{daysRemaining} hari lagi</span>. Segera
+            lakukan perpanjangan agar operasional kasir toko tidak terganggu.
           </p>
         </div>
       </div>

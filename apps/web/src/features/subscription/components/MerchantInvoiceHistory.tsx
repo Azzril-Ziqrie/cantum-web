@@ -35,7 +35,8 @@ export function MerchantInvoiceHistory({
             </h3>
           </div>
           <p className="text-xs text-slate-500">
-            Daftar seluruh transaksi perpanjangan lisensi toko dan unduh file PDF faktur resmi untuk bukti pembukuan pajak.
+            Daftar seluruh transaksi perpanjangan lisensi toko dan unduh file
+            PDF faktur resmi untuk bukti pembukuan pajak.
           </p>
         </div>
       </header>
@@ -59,7 +60,8 @@ export function MerchantInvoiceHistory({
                   Belum Ada Riwayat Invoice
                 </h4>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                  Tagihan dan faktur resmi akan otomatis muncul di sini setelah Anda melakukan pembelian atau perpanjangan paket lisensi.
+                  Tagihan dan faktur resmi akan otomatis muncul di sini setelah
+                  Anda melakukan pembelian atau perpanjangan paket lisensi.
                 </p>
               </div>
             </div>

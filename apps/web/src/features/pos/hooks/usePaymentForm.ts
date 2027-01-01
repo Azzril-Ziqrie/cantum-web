@@ -1,43 +1,29 @@
 "use client";
 
-import type { TransactionItem } from "@zii/types";
+import type { CreateTransactionInput, Transaction } from "@onepay/types";
 import { useState } from "react";
 import { useCheckoutMutation } from "./useCheckoutMutation";
 
 export function usePaymentForm(
-  cart: TransactionItem[],
+  order: Omit<CreateTransactionInput, "cashReceived">,
   totalAmount: number,
-  customerName: string,
-  customerPhone: string,
-  paymentMethod: "cash" | "qris" | "transfer",
-  onSuccessTransaction: (data: unknown) => void,
+  onSuccessTransaction: (data: Transaction) => void,
 ) {
-  const [cashReceivedInput, setCashReceivedInput] = useState<string>("");
+  const [cashReceivedInput, setCashReceivedInput] = useState("");
   const checkoutMutation = useCheckoutMutation();
 
+  const isCash = order.paymentMethod === "cash";
   const cashReceived = Number(cashReceivedInput) || 0;
   const changeAmount = cashReceived - totalAmount;
-  const isCashValid = paymentMethod !== "cash" || cashReceived >= totalAmount;
-
-  const handlePresetCash = (amount: number) => {
-    setCashReceivedInput(amount.toString());
-  };
+  const isCashValid = !isCash || cashReceived >= totalAmount;
 
   const handleProcessPayment = () => {
-    if (!isCashValid || cart.length === 0) return;
-
+    if (!isCashValid || order.items.length === 0) return;
     checkoutMutation.mutate(
-      {
-        customerName: customerName.trim() || "Umum",
-        customerPhone: customerPhone.trim() || undefined,
-        paymentMethod,
-        items: cart.map((item) => ({
-          productId: item.productId,
-          qty: item.qty,
-        })),
-      },
+      { ...order, cashReceived: isCash ? cashReceived : undefined },
       {
         onSuccess: (data) => {
+          setCashReceivedInput("");
           onSuccessTransaction(data);
         },
       },
@@ -47,10 +33,9 @@ export function usePaymentForm(
   return {
     cashReceivedInput,
     setCashReceivedInput,
-    cashReceived,
     changeAmount,
     isCashValid,
-    handlePresetCash,
+    handlePresetCash: (amount: number) => setCashReceivedInput(String(amount)),
     handleProcessPayment,
     isPending: checkoutMutation.isPending,
   };

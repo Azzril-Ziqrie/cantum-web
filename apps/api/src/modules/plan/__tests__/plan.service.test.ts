@@ -46,7 +46,7 @@ const mockPlans = [
   },
 ];
 
-mock.module("@zii/db", () => ({
+mock.module("@onepay/db", () => ({
   db: {
     plan: {
       findMany: async (args?: { where?: { isActive?: boolean } }) => {

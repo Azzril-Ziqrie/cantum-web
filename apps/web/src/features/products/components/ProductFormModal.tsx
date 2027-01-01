@@ -1,6 +1,6 @@
 "use client";
 
-import type { Product } from "@zii/types";
+import type { Product } from "@onepay/types";
 import { Package, Save } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import {
@@ -11,6 +11,7 @@ import {
 } from "../../../components/ui/dialog";
 import { FormError, FormGroup, FormLabel } from "../../../components/ui/form";
 import { Input } from "../../../components/ui/input";
+import { Textarea } from "../../../components/ui/textarea";
 import { useProductForm } from "../hooks/useProductForm";
 import { ProductTypeSelector } from "./ProductTypeSelector";
 
@@ -43,12 +44,10 @@ export function ProductFormModal({
         <DialogHeader className="mb-4">
           <DialogTitle className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <Package className="h-5 w-5 text-emerald-600" />
-            <span>
-              {isEditing ? "Edit Detail Produk" : "Tambah Produk Baru"}
-            </span>
+            <span>{isEditing ? "Ubah Menu" : "Tambah Menu"}</span>
           </DialogTitle>
           <p className="text-xs text-slate-500">
-            Isi formulir data produk atau jasa untuk dimasukkan ke sistem POS.
+            Menu yang disimpan langsung tampil di layar kasir.
           </p>
         </DialogHeader>
 
@@ -62,14 +61,43 @@ export function ProductFormModal({
           {/* Nama Produk */}
           <FormGroup>
             <FormLabel htmlFor="product-name" required>
-              Nama Produk / Jasa
+              Nama Menu
             </FormLabel>
             <Input
               id="product-name"
-              placeholder="Contoh: Kaos Polos / Jasa Cuci Sepatu"
+              placeholder="Contoh: Nasi Goreng Kampung"
               {...register("name")}
             />
             <FormError message={errors.name?.message} />
+          </FormGroup>
+
+          <FormGroup>
+            <FormLabel htmlFor="product-category" required>
+              Kategori
+            </FormLabel>
+            <Input
+              id="product-category"
+              list="categories"
+              {...register("category")}
+            />
+            <datalist id="categories">
+              {["Makanan", "Kopi", "Non-Kopi", "Camilan"].map((c) => (
+                <option key={c} value={c} />
+              ))}
+            </datalist>
+            <FormError message={errors.category?.message} />
+          </FormGroup>
+
+          <FormGroup>
+            <FormLabel htmlFor="product-options">
+              Tambahan (satu per baris, nama: harga)
+            </FormLabel>
+            <Textarea
+              id="product-options"
+              rows={3}
+              placeholder={"Extra shot: 6000\nLess sugar: 0"}
+              {...register("optionsText")}
+            />
           </FormGroup>
 
           {/* Harga */}
@@ -86,11 +114,11 @@ export function ProductFormModal({
             <FormError message={errors.price?.message} />
           </FormGroup>
 
-          {/* Stok Barang (jika bukan Jasa) */}
+          {/* Stok (hanya jika dihitung) */}
           {!isService && (
             <FormGroup>
               <FormLabel htmlFor="product-stock" required>
-                Jumlah Stok Barang
+                Stok tersedia
               </FormLabel>
               <Input
                 id="product-stock"
@@ -114,8 +142,8 @@ export function ProductFormModal({
                 {isPending
                   ? "Menyimpan..."
                   : isEditing
-                    ? "Update Produk"
-                    : "Simpan Produk Baru"}
+                    ? "Simpan Perubahan"
+                    : "Simpan Menu"}
               </span>
             </Button>
           </div>

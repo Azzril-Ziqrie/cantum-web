@@ -9,6 +9,8 @@ export const productSchema = z.object({
     .number({ message: "Stok harus berupa angka." })
     .min(0, { message: "Stok tidak boleh negatif." }),
   isService: z.boolean(),
+  category: z.string().min(2, { message: "Isi kategori, misalnya Makanan." }),
+  optionsText: z.string(),
 });
 
 export type ProductFormData = z.infer<typeof productSchema>;

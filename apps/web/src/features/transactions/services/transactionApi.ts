@@ -1,4 +1,4 @@
-import type { Transaction } from "@zii/types";
+import type { Transaction } from "@onepay/types";
 import { fetchApi } from "../../../lib/api-client";
 
 export interface TransactionFilterParams {

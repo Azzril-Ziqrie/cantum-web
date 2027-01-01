@@ -7,7 +7,16 @@ export class TransactionController {
   static async createTransaction(req: AuthenticatedRequest, res: Response) {
     try {
       const tenantId = req.tenantId || "tenant-default";
-      const { customerName, customerPhone, paymentMethod, items } = req.body;
+      const {
+        customerName,
+        customerPhone,
+        paymentMethod,
+        items,
+        orderType,
+        tableNumber,
+        note,
+        cashReceived,
+      } = req.body;
 
       if (!paymentMethod || !items) {
         return ApiResponse.error(
@@ -24,6 +33,10 @@ export class TransactionController {
         customerPhone,
         paymentMethod,
         items,
+        orderType,
+        tableNumber,
+        note,
+        cashReceived,
       });
 
       return ApiResponse.success(

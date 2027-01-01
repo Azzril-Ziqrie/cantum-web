@@ -66,15 +66,13 @@ export function ProductManagement() {
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-slate-900">
-              Manajemen Produk & Jasa
-            </h1>
-            <Badge variant="blue" className="text-[10px] font-bold uppercase">
-              Katalog Toko
+            <h1 className="text-2xl font-extrabold text-slate-900">Menu</h1>
+            <Badge variant="blue" className="text-[11px] font-bold uppercase">
+              Daftar Menu
             </Badge>
           </div>
           <p className="text-sm text-slate-500 mt-0.5">
-            Kelola katalog barang, jasa, stok, dan harga toko kamu.
+            Atur menu, harga, tambahan, dan stok.
           </p>
         </div>
 
@@ -84,7 +82,7 @@ export function ProductManagement() {
             className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-5 px-5 rounded-xl shadow-xs cursor-pointer"
           >
             <Plus className="h-4 w-4" />
-            <span>Tambah Produk Baru</span>
+            <span>Tambah Menu</span>
           </Button>
         )}
       </header>
@@ -96,7 +94,7 @@ export function ProductManagement() {
             <div className="relative w-full sm:w-80">
               <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
               <Input
-                placeholder="Cari nama produk / jasa..."
+                placeholder="Cari menu"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-10 h-10 rounded-xl bg-slate-50 border-slate-200 text-sm focus:bg-white"
@@ -129,7 +127,7 @@ export function ProductManagement() {
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
-                Retail
+                Stok dihitung
               </Button>
               <Button
                 type="button"
@@ -142,7 +140,7 @@ export function ProductManagement() {
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
-                Jasa
+                Dibuat saat dipesan
               </Button>
               <Button
                 type="button"
@@ -165,7 +163,7 @@ export function ProductManagement() {
               <TableHeader className="bg-slate-50/80">
                 <TableRow className="border-b border-slate-200">
                   <TableHead className="font-extrabold text-slate-700 text-xs py-3.5">
-                    Nama Produk / Jasa
+                    Nama Menu
                   </TableHead>
                   <TableHead className="font-extrabold text-slate-700 text-xs py-3.5">
                     Tipe
@@ -231,7 +229,7 @@ export function ProductManagement() {
                           <div className="flex items-center gap-2">
                             <span>{item.name}</span>
                             {isLowStock && (
-                              <span className="flex items-center gap-1 text-[10px] bg-rose-100 text-rose-700 font-extrabold px-2 py-0.5 rounded-full border border-rose-200">
+                              <span className="flex items-center gap-1 text-[11px] bg-rose-100 text-rose-700 font-extrabold px-2 py-0.5 rounded-full border border-rose-200">
                                 <AlertCircle className="h-3 w-3 text-rose-600" />
                                 Stok Menipis
                               </span>
@@ -241,7 +239,7 @@ export function ProductManagement() {
 
                         <TableCell className="py-3.5">
                           <Badge variant={item.isService ? "amber" : "blue"}>
-                            {item.isService ? "JASA" : "RETAIL"}
+                            {item.isService ? "DIBUAT" : "STOK"}
                           </Badge>
                         </TableCell>
 

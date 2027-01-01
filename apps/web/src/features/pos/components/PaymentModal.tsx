@@ -1,10 +1,8 @@
 "use client";
 
-import type { TransactionItem } from "@zii/types";
-import { CheckCircle, DollarSign, Loader2 } from "lucide-react";
-import React from "react";
+import type { CreateTransactionInput, Transaction } from "@onepay/types";
+import { Loader2 } from "lucide-react";
 import { Button } from "../../../components/ui/button";
-import { Card, CardContent } from "../../../components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -21,134 +19,85 @@ import { PaymentMethodSelector } from "./PaymentMethodSelector";
 interface PaymentModalProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  cart: TransactionItem[];
+  order: Omit<CreateTransactionInput, "cashReceived">;
   totalAmount: number;
-  customerName: string;
-  customerPhone: string;
-  paymentMethod: "cash" | "qris" | "transfer";
   onCustomerNameChange: (val: string) => void;
   onCustomerPhoneChange: (val: string) => void;
   onPaymentMethodChange: (val: "cash" | "qris" | "transfer") => void;
-  onSuccessTransaction: (transactionData: unknown) => void;
+  onSuccessTransaction: (transaction: Transaction) => void;
 }
 
 export function PaymentModal({
   isOpen,
   onOpenChange,
-  cart,
+  order,
   totalAmount,
-  customerName,
-  customerPhone,
-  paymentMethod,
   onCustomerNameChange,
   onCustomerPhoneChange,
   onPaymentMethodChange,
   onSuccessTransaction,
 }: PaymentModalProps) {
-  const {
-    cashReceivedInput,
-    setCashReceivedInput,
-    changeAmount,
-    isCashValid,
-    handlePresetCash,
-    handleProcessPayment,
-    isPending,
-  } = usePaymentForm(
-    cart,
-    totalAmount,
-    customerName,
-    customerPhone,
-    paymentMethod,
-    onSuccessTransaction,
-  );
+  const form = usePaymentForm(order, totalAmount, onSuccessTransaction);
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md p-6">
+      <DialogContent className="max-w-md">
         <DialogHeader className="mb-4">
-          <DialogTitle className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <DollarSign className="h-5 w-5 text-emerald-600" />
-            <span>Konfirmasi Pembayaran POS</span>
-          </DialogTitle>
-          <p className="text-xs text-slate-500">
-            Pilih metode pembayaran dan hitung kembalian secara real-time.
+          <DialogTitle>Pembayaran</DialogTitle>
+          <p className="text-3xl tabular-nums text-slate-900">
+            {formatRupiah(totalAmount)}
           </p>
         </DialogHeader>
 
-        {/* Ringkasan Total */}
-        <Card className="mb-5 bg-slate-50 border-slate-200 p-4">
-          <CardContent className="p-0">
-            <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-              <span>Total Tagihan</span>
-              <span>{cart.length} Jenis Item</span>
-            </div>
-            <div className="text-2xl font-extrabold text-emerald-600">
-              {formatRupiah(totalAmount)}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Form Pelanggan */}
-        <fieldset className="space-y-3 mb-5 border-0 p-0 m-0">
+        <div className="mb-4 grid grid-cols-2 gap-3">
           <FormGroup>
-            <FormLabel htmlFor="customer-name">
-              Nama Pelanggan (Opsional)
-            </FormLabel>
+            <FormLabel htmlFor="customer-name">Nama (opsional)</FormLabel>
             <Input
               id="customer-name"
-              placeholder="Contoh: Budi / Umum"
-              value={customerName}
+              value={order.customerName ?? ""}
               onChange={(e) => onCustomerNameChange(e.target.value)}
             />
           </FormGroup>
-
           <FormGroup>
-            <FormLabel htmlFor="customer-phone">
-              No. WhatsApp / HP (Opsional)
-            </FormLabel>
+            <FormLabel htmlFor="customer-phone">WhatsApp (opsional)</FormLabel>
             <Input
               id="customer-phone"
-              placeholder="Contoh: 081234567890"
-              value={customerPhone}
+              inputMode="tel"
+              value={order.customerPhone ?? ""}
               onChange={(e) => onCustomerPhoneChange(e.target.value)}
             />
           </FormGroup>
-        </fieldset>
+        </div>
 
-        {/* Metode Pembayaran Tabs */}
         <PaymentMethodSelector
-          paymentMethod={paymentMethod}
+          paymentMethod={order.paymentMethod}
           onPaymentMethodChange={onPaymentMethodChange}
         />
 
-        {/* Area Pembayaran Tunai & Real-Time Kalkulator Kembalian */}
-        {paymentMethod === "cash" && (
+        {order.paymentMethod === "cash" ? (
           <PaymentCashCalculator
             totalAmount={totalAmount}
-            cashReceivedInput={cashReceivedInput}
-            onCashReceivedChange={setCashReceivedInput}
-            onPresetCash={handlePresetCash}
-            changeAmount={changeAmount}
-            isCashValid={isCashValid}
+            cashReceivedInput={form.cashReceivedInput}
+            onCashReceivedChange={form.setCashReceivedInput}
+            onPresetCash={form.handlePresetCash}
+            changeAmount={form.changeAmount}
+            isCashValid={form.isCashValid}
           />
+        ) : (
+          <p className="mb-4 rounded-2xl bg-emerald-50 p-4 text-xs text-slate-700">
+            Pastikan dana sudah masuk sebelum menyelesaikan. Sistem belum
+            memverifikasi pembayaran ini otomatis.
+          </p>
         )}
 
         <Button
-          onClick={handleProcessPayment}
-          disabled={!isCashValid || isPending}
-          className="w-full gap-2 py-6 text-base font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+          size="lg"
+          onClick={form.handleProcessPayment}
+          disabled={!form.isCashValid || form.isPending}
+          className="w-full"
         >
-          {isPending ? (
-            <span className="flex items-center gap-2">
-              <Loader2 className="h-5 w-5 animate-spin" />
-              Memproses Transaksi...
-            </span>
-          ) : (
-            <>
-              <CheckCircle className="h-5 w-5" />
-              <span>Selesaikan Pembayaran</span>
-            </>
-          )}
+          {form.isPending && <Loader2 className="h-5 w-5 animate-spin" />}
+          Selesaikan Pembayaran
         </Button>
       </DialogContent>
     </Dialog>

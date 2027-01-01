@@ -158,7 +158,7 @@ export function TenantDetailSubscription({
                             variant={
                               inv.status === "paid" ? "emerald" : "amber"
                             }
-                            className="text-[10px] uppercase font-bold"
+                            className="text-[11px] uppercase font-bold"
                           >
                             {inv.status}
                           </Badge>

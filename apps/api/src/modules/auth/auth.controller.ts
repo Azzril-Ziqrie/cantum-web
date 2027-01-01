@@ -56,7 +56,7 @@ export class AuthController {
 
       return ApiResponse.success(
         res,
-        "Pendaftaran Merchant ZII POS berhasil!",
+        "Pendaftaran Merchant Cantum OnePay berhasil!",
         result,
         201,
       );

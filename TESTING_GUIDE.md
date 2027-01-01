@@ -1,12 +1,12 @@
-# ZII POS — Testing Guide & Quality Assurance 🧪
+# Cantum OnePay — Testing Guide & Quality Assurance 🧪
 
-Dokumentasi resmi strategi testing untuk Backend (`apps/api`) dan Frontend (`apps/web`) tim ZII.
+Dokumentasi resmi strategi testing untuk Backend (`apps/api`) dan Frontend (`apps/web`) tim OnePay.
 
 ---
 
 ## ⚡ 1. Unit Testing Strategy (`bun test`)
 
-ZII POS menggunakan **Bun Native Test Runner (`bun test`)** yang sangat cepat (15 pengujian unit selesai dalam < 500ms).
+Cantum OnePay menggunakan **Bun Native Test Runner (`bun test`)** yang sangat cepat (15 pengujian unit selesai dalam < 500ms).
 
 ### Menjalankan Testing Monorepo:
 ```bash
@@ -49,7 +49,7 @@ bun db:seed
 
 ## 🎨 3. Frontend Testing Strategy (`apps/web`)
 
-Frontend ZII POS diuji menggunakan:
+Frontend Cantum OnePay diuji menggunakan:
 1. **Component Testing / Unit Testing:** `bun test` dengan React Testing Library.
 2. **End-to-End (E2E) Flow Testing:** Playwright / Cypress untuk alur Kasir -> Transaksi -> Print Struk.
 

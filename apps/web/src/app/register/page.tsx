@@ -3,8 +3,8 @@ import React from "react";
 import { RegisterForm } from "../../features/auth/components/RegisterForm";
 
 export const metadata: Metadata = {
-  title: "Daftar Merchant — ZII POS",
-  description: "Daftarkan toko dan akun owner Anda di ZII POS",
+  title: "Daftar Merchant — Cantum OnePay",
+  description: "Daftarkan toko dan akun owner Anda di Cantum OnePay",
 };
 
 export default function RegisterPage() {

@@ -1,6 +1,6 @@
 import { describe, expect, it, mock } from "bun:test";
 import { ProductService } from "@/modules/product/product.service";
-import { db } from "@zii/db";
+import { db } from "@onepay/db";
 
 // Mock DB data for unit tests
 const mockProducts = [
@@ -42,7 +42,7 @@ const mockProducts = [
   },
 ];
 
-mock.module("@zii/db", () => ({
+mock.module("@onepay/db", () => ({
   db: {
     product: {
       findMany: async (args: { where?: Record<string, unknown> }) => {

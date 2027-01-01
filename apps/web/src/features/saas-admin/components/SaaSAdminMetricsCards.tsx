@@ -67,7 +67,7 @@ export function SaaSAdminMetricsCards({
       id: "merchants",
       title: "Total Merchant Terdaftar",
       value: String(metrics?.totalMerchants || 0),
-      subtitle: "Seluruh Toko di Platform ZII POS",
+      subtitle: "Seluruh Toko di Platform Cantum OnePay",
       badge: "Merchant",
       badgeVariant: "blue" as const,
       icon: Store,
@@ -113,7 +113,7 @@ export function SaaSAdminMetricsCards({
               </span>
               <Badge
                 variant={card.badgeVariant}
-                className="text-[10px] uppercase font-extrabold px-2 py-0.5"
+                className="text-[11px] uppercase font-extrabold px-2 py-0.5"
               >
                 {card.badge}
               </Badge>

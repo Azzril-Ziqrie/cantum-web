@@ -22,7 +22,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           {...props}
         />
         {error && (
-          <span className="text-[10px] font-bold text-rose-500">{error}</span>
+          <span className="text-[11px] font-bold text-rose-500">{error}</span>
         )}
       </div>
     );

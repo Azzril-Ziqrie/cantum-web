@@ -1,4 +1,4 @@
-import type { TransactionItem } from "@zii/types";
+import type { TransactionItem } from "@onepay/types";
 import { formatRupiah } from "../../../lib/utils";
 
 interface MerchantInfo {
@@ -15,6 +15,9 @@ interface FormatWaReceiptParams {
   totalAmount: number;
   customerName?: string;
   transactionId?: string;
+  orderLabel?: string;
+  rows?: [string, number][];
+  cash?: [string, number][];
 }
 
 /**
@@ -45,6 +48,9 @@ export function formatWhatsAppReceipt({
   totalAmount,
   customerName,
   transactionId,
+  orderLabel,
+  rows = [],
+  cash = [],
 }: FormatWaReceiptParams): string {
   const now = new Date().toLocaleString("id-ID", {
     dateStyle: "medium",
@@ -68,18 +74,21 @@ export function formatWhatsAppReceipt({
     "----------------------------------------",
     transactionId ? `*ID Transaksi:* #${transactionId}` : "",
     `*Tanggal:* ${now}`,
+    orderLabel ? `*Pesanan:* ${orderLabel}` : "",
     customerName ? `*Pelanggan:* ${customerName}` : "",
     `*Metode Bayar:* *${paymentMethod.toUpperCase()}*`,
     "----------------------------------------",
     "*DETAIL ITEM BELANJA:*",
     itemsList,
     "----------------------------------------",
+    ...rows.map(([label, amount]) => `${label}: ${formatRupiah(amount)}`),
     `*TOTAL BELANJA:* *${formatRupiah(totalAmount)}*`,
+    ...cash.map(([label, amount]) => `${label}: ${formatRupiah(amount)}`),
     "*========================================*",
     merchant.receiptFooter
       ? `_${merchant.receiptFooter}_`
       : "_Terima kasih telah berbelanja di toko kami!_",
-    "_Powered by ZII POS SaaS_",
+    "_Powered by Cantum OnePay SaaS_",
   ].filter(Boolean);
 
   return lines.join("\n");

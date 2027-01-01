@@ -1,12 +1,18 @@
 import { describe, expect, it, mock } from "bun:test";
 import crypto from "node:crypto";
+import { env } from "@/config/env";
 import { SubscriptionService } from "@/modules/subscription/subscription.service";
 
-const serverKey = "SB-Mid-server-test-key";
+const serverKey = env.PAYMENT_GATEWAY_SERVER_KEY;
+const sign = (orderId: string, statusCode: string, amount: string) =>
+  crypto
+    .createHash("sha512")
+    .update(`${orderId}${statusCode}${amount}${serverKey}`)
+    .digest("hex");
 
 const mockTenant = {
   id: "t-01",
-  name: "ZII Distro",
+  name: "OnePay Distro",
   status: "trial",
   subscriptions: [
     {
@@ -44,7 +50,7 @@ const mockInvoice = {
   },
 };
 
-mock.module("@zii/db", () => ({
+mock.module("@onepay/db", () => ({
   db: {
     tenant: {
       findUnique: async () => mockTenant,
@@ -92,7 +98,7 @@ mock.module("@zii/db", () => ({
       findFirst: async () => ({
         id: "u-01",
         name: "Zaqi Owner",
-        email: "zaqi@zii.id",
+        email: "zaqi@onepay.test",
         role: "owner",
       }),
     },
@@ -188,7 +194,7 @@ describe("SubscriptionService Unit Tests", () => {
     mockTenant.subscriptions[0].plan.price = 0;
     mockTenant.subscriptions[0].plan.code = "starter";
 
-    expect(
+    await expect(
       SubscriptionService.checkoutSubscription("t-01", {
         planId: "plan-starter",
         billingCycle: "monthly",
@@ -229,10 +235,22 @@ describe("SubscriptionService Unit Tests", () => {
       orderId: "inv-999",
       transactionStatus: "expire",
       grossAmount: "99000.00",
-      signatureKey: "mock-sig",
+      signatureKey: sign("inv-999", "201", "99000.00"),
     });
 
     expect(result.success).toBe(true);
     expect(result.status).toBe("failed");
+  });
+
+  it("should reject forged signature", async () => {
+    env.ALLOW_MOCK_PAYMENT = false;
+    await expect(
+      SubscriptionService.handlePaymentWebhook({
+        orderId: "inv-999",
+        transactionStatus: "settlement",
+        grossAmount: "99000.00",
+        signatureKey: "palsu",
+      }),
+    ).rejects.toThrow("signature");
   });
 });

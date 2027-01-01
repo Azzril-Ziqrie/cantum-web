@@ -1,6 +1,6 @@
-# CHANGELOG — ZII POS Release History
+# CHANGELOG — Cantum OnePay Release History
 
-Semua perubahan penting pada proyek ZII POS dicatat dalam dokumen ini. Format berbasis [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan mematuhi [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Semua perubahan penting pada proyek Cantum OnePay dicatat dalam dokumen ini. Format berbasis [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) dan mematuhi [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 

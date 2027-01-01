@@ -1,7 +1,7 @@
 "use client";
 
+import type { Tenant } from "@onepay/types";
 import { useQuery } from "@tanstack/react-query";
-import type { Tenant } from "@zii/types";
 import { useEffect, useState } from "react";
 import { TenantApiService } from "../services/tenantApi";
 
@@ -18,7 +18,7 @@ export function getClientSubdomain(): string | null {
     "127.0.0.1",
   ];
 
-  // Localhost case (e.g. ziidistro.localhost)
+  // Localhost case (e.g. kopisenja.localhost)
   if (hostname.includes("localhost")) {
     const parts = hostname.split(".");
     if (parts.length > 1 && !reservedSubdomains.includes(parts[0])) {
@@ -27,7 +27,7 @@ export function getClientSubdomain(): string | null {
     return null;
   }
 
-  // Production domain case (e.g. ziidistro.ziipos.com)
+  // Production domain case (e.g. kopisenja.onepay.test)
   const parts = hostname.split(".");
   if (parts.length > 2 && !reservedSubdomains.includes(parts[0])) {
     return parts[0];

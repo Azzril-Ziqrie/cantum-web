@@ -8,10 +8,10 @@ import { z } from "zod";
 export const TenantSchema = z
   .object({
     id: z.string().openapi({ example: "demo-tenant-01" }),
-    name: z.string().openapi({ example: "ZII Distro & Laundry Studio" }),
-    subdomain: z.string().nullable().openapi({ example: "ziidistro" }),
+    name: z.string().openapi({ example: "OnePay Distro & Laundry Studio" }),
+    subdomain: z.string().nullable().openapi({ example: "kopisenja" }),
     logoUrl: z.string().nullable().openapi({
-      example: "https://placehold.co/120x120/1e293b/ffffff?text=ZII+STORE",
+      example: "https://placehold.co/120x120/1e293b/ffffff?text=OnePay+STORE",
     }),
     phone: z.string().nullable().openapi({ example: "0812-9988-7766" }),
     address: z
@@ -21,7 +21,7 @@ export const TenantSchema = z
     receiptFooter: z
       .string()
       .nullable()
-      .openapi({ example: "Terima kasih telah berbelanja di ZII Store!" }),
+      .openapi({ example: "Terima kasih telah berbelanja di OnePay Store!" }),
     status: z.string().openapi({ example: "active" }),
     createdAt: z.string().openapi({ example: "2026-08-13T14:00:00.000Z" }),
   })
@@ -29,7 +29,7 @@ export const TenantSchema = z
 
 export const UpdateTenantProfileSchema = z
   .object({
-    name: z.string().optional().openapi({ example: "ZII Store Premium" }),
+    name: z.string().optional().openapi({ example: "OnePay Store Premium" }),
     logoUrl: z
       .string()
       .optional()
@@ -71,7 +71,7 @@ registry.registerPath({
   tags: ["Tenants"],
   request: {
     params: z.object({
-      subdomain: z.string().openapi({ example: "ziidistro" }),
+      subdomain: z.string().openapi({ example: "kopisenja" }),
     }),
   },
   responses: {

@@ -1,4 +1,8 @@
-import type { CreateTransactionInput, Product, Transaction } from "@zii/types";
+import type {
+  CreateTransactionInput,
+  Product,
+  Transaction,
+} from "@onepay/types";
 import { fetchApi } from "../../../lib/api-client";
 
 export class PosApiService {
@@ -6,7 +10,7 @@ export class PosApiService {
     search?: string,
     filterType?: string,
   ): Promise<Product[]> {
-    const query = new URLSearchParams();
+    const query = new URLSearchParams({ limit: "100" });
     if (search) query.append("search", search);
     if (filterType && filterType !== "all") {
       if (filterType === "retail") query.append("isService", "false");

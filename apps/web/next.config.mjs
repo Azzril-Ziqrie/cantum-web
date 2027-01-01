@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ["@zii/types"],
+  transpilePackages: ["@onepay/types"],
   turbopack: {},
   devIndicators: false,
 };

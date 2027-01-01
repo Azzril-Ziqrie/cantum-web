@@ -68,8 +68,8 @@ export interface CheckoutResult {
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 function getAuthHeaders() {
-  const token = getCookie("zii_auth_token");
-  const tenantId = getCookie("zii_tenant_id");
+  const token = getCookie("op_auth_token");
+  const tenantId = getCookie("op_tenant_id");
   return {
     "Content-Type": "application/json",
     Authorization: token ? `Bearer ${token}` : "",

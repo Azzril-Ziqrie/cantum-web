@@ -4,7 +4,7 @@ const db = new PrismaClient();
 
 async function main() {
   console.log(
-    "🌱 Starting ZII POS Database Seeding (with Multi-Tenant Subdomain & Dynamic RBAC)...",
+    "🌱 Starting Cantum OnePay Database Seeding (with Multi-Tenant Subdomain & Dynamic RBAC)...",
   );
 
   // Clean existing data in reverse order of foreign keys
@@ -13,6 +13,7 @@ async function main() {
   await db.plan.deleteMany();
   await db.transactionItem.deleteMany();
   await db.transaction.deleteMany();
+  await db.shift.deleteMany();
   await db.product.deleteMany();
   await db.user.deleteMany();
   await db.role.deleteMany();
@@ -83,26 +84,24 @@ async function main() {
   // 1. Create Dedicated Platform System Workspace for Super Admin
   const tenantPlatform = await db.tenant.create({
     data: {
-      name: "ZII POS Platform Global",
+      name: "Cantum OnePay Platform Global",
       subdomain: "admin",
       status: "active",
       phone: "0812-9988-7766",
-      address: "ZII HQ Jakarta Pusat",
-      receiptFooter: "ZII POS Enterprise Platform Provider",
+      address: "Jakarta Pusat",
+      receiptFooter: "Cantum OnePay Enterprise Platform Provider",
     },
   });
 
   // 2. Create Demo Merchant 1 (Apparel Distro)
   const tenantDistro = await db.tenant.create({
     data: {
-      name: "ZII Distro & Apparel Studio",
-      subdomain: "ziidistro",
+      name: "Kopi Senja",
+      subdomain: "kopisenja",
       status: "active",
-      logoUrl: "https://placehold.co/120x120/1e293b/ffffff?text=ZII+DISTRO",
       phone: "0812-9988-7766",
       address: "Jl. Merdeka Raya No. 45, Jakarta Selatan",
-      receiptFooter:
-        "Terima kasih telah berbelanja di ZII Distro! Simpan nota ini sebagai bukti garansi penukaran 7 hari.",
+      receiptFooter: "Terima kasih sudah mampir di Kopi Senja!",
     },
   });
 
@@ -143,6 +142,7 @@ async function main() {
         "pos:access",
         "pos:discount",
         "pos:void_tx",
+        "pos:shift_approve",
         "products:read",
         "products:create",
         "products:update",
@@ -155,7 +155,7 @@ async function main() {
   const roleGudangDistro = await db.role.create({
     data: {
       tenantId: tenantDistro.id,
-      name: "Admin Logistik & Stok",
+      name: "Admin Dapur & Stok",
       code: "warehouse_admin",
       description:
         "Hanya mengelola katalog produk, harga modal, dan update stok barang",
@@ -172,14 +172,12 @@ async function main() {
   // 2. Create Demo Tenant 2 (Barbershop & Grooming)
   const tenantBarber = await db.tenant.create({
     data: {
-      name: "ZII Barbershop & Grooming",
-      subdomain: "ziibarber",
+      name: "Warung Bu Rina",
+      subdomain: "warungbu",
       status: "trial",
-      logoUrl: "https://placehold.co/120x120/0f172a/ffffff?text=ZII+BARBER",
       phone: "0819-8765-4321",
       address: "Jl. Sudirman Plaza No. 12, Bandung",
-      receiptFooter:
-        "Terima kasih telah memilih ZII Barbershop! Tunjukkan nota ini untuk mendapatkan diskon 10% di kunjungan berikutnya.",
+      receiptFooter: "Terima kasih sudah makan di Warung Bu Rina!",
     },
   });
 
@@ -201,9 +199,9 @@ async function main() {
   const roleKapsterSenior = await db.role.create({
     data: {
       tenantId: tenantBarber.id,
-      name: "Kapster Senior",
-      code: "senior_kapster",
-      description: "Kasir layanan potong rambut dan akses rekap harian",
+      name: "Kasir Senior",
+      code: "senior_cashier",
+      description: "Kasir dengan akses rekap harian",
       isSystem: false,
       permissions: JSON.stringify(["pos:access", "transactions:read"]),
     },
@@ -213,8 +211,8 @@ async function main() {
   const userOwner = await db.user.create({
     data: {
       tenantId: tenantDistro.id,
-      name: "Pemilik Toko Distro",
-      email: "owner@zii.id",
+      name: "Pemilik Kopi Senja",
+      email: "owner@onepay.test",
       passwordHash,
       role: "owner",
     },
@@ -223,8 +221,8 @@ async function main() {
   const userSupervisor = await db.user.create({
     data: {
       tenantId: tenantDistro.id,
-      name: "Budi (Supervisor Distro)",
-      email: "supervisor@zii.id",
+      name: "Budi (Supervisor)",
+      email: "supervisor@onepay.test",
       passwordHash,
       role: roleSupervisorDistro.code,
       roleId: roleSupervisorDistro.id,
@@ -235,7 +233,7 @@ async function main() {
     data: {
       tenantId: tenantDistro.id,
       name: "Siti (Kasir Utama)",
-      email: "kasir@zii.id",
+      email: "kasir@onepay.test",
       passwordHash,
       role: "cashier",
     },
@@ -245,7 +243,7 @@ async function main() {
     data: {
       tenantId: tenantDistro.id,
       name: "Zaqi (PM Owner)",
-      email: "zaqi@zii.id",
+      email: "zaqi@onepay.test",
       passwordHash,
       role: "owner",
     },
@@ -255,7 +253,7 @@ async function main() {
     data: {
       tenantId: tenantDistro.id,
       name: "Ilham (Fullstack Lead)",
-      email: "ilham@zii.id",
+      email: "ilham@onepay.test",
       passwordHash,
       role: "owner",
     },
@@ -265,7 +263,7 @@ async function main() {
     data: {
       tenantId: tenantPlatform.id,
       name: "Platform Super Admin",
-      email: "admin@zii.id",
+      email: "admin@onepay.test",
       passwordHash,
       role: "superadmin",
     },
@@ -275,191 +273,59 @@ async function main() {
   await db.user.create({
     data: {
       tenantId: tenantBarber.id,
-      name: "Rian (Kapster Senior)",
-      email: "rian@barber.zii.id",
+      name: "Rian (Kasir Senior)",
+      email: "rian@warung.onepay.test",
       passwordHash,
       role: roleKapsterSenior.code,
       roleId: roleKapsterSenior.id,
     },
   });
 
-  // 4. Create Realistic Products & Services for Tenant 1 (Distro)
-  const p1 = await db.product.create({
-    data: {
-      tenantId: tenantDistro.id,
-      name: "Kaos Polos Cotton Combed 30s",
-      price: 65000,
-      stock: 45,
-      isService: false,
-    },
-  });
-
-  const p2 = await db.product.create({
-    data: {
-      tenantId: tenantDistro.id,
-      name: "Kemeja Flanel Premium Vintage",
-      price: 145000,
-      stock: 20,
-      isService: false,
-    },
-  });
-
-  const p3 = await db.product.create({
-    data: {
-      tenantId: tenantDistro.id,
-      name: "Jaket Hoodie Fleece Oversize",
-      price: 210000,
-      stock: 15,
-      isService: false,
-    },
-  });
-
-  const p4 = await db.product.create({
-    data: {
-      tenantId: tenantDistro.id,
-      name: "Celana Chino Slim Fit Stretch",
-      price: 175000,
-      stock: 30,
-      isService: false,
-    },
-  });
-
-  const p5 = await db.product.create({
-    data: {
-      tenantId: tenantDistro.id,
-      name: "Parfum Sepatu Premium 100ml",
-      price: 35000,
-      stock: 3, // Low stock demo
-      isService: false,
-    },
-  });
-
-  const p6 = await db.product.create({
-    data: {
-      tenantId: tenantDistro.id,
-      name: "Shoe Cleaner Concentrate 250ml",
-      price: 45000,
-      stock: 12,
-      isService: false,
-    },
-  });
-
-  // 5. Create Products & Services for Tenant 2 (Barbershop)
-  await db.product.create({
-    data: {
-      tenantId: tenantBarber.id,
-      name: "Jasa Cut & Hair Styling Gentle",
-      price: 50000,
-      stock: 999,
-      isService: true,
-    },
-  });
-
-  await db.product.create({
-    data: {
-      tenantId: tenantBarber.id,
-      name: "Jasa Hair Coloring & Bleaching",
-      price: 135000,
-      stock: 999,
-      isService: true,
-    },
-  });
-
-  await db.product.create({
-    data: {
-      tenantId: tenantBarber.id,
-      name: "Pomade Waterbased Hold 100g",
-      price: 85000,
-      stock: 18,
-      isService: false,
-    },
-  });
-
-  // 6. Create Realistic Completed Demo Transactions
-  await db.transaction.create({
-    data: {
-      tenantId: tenantDistro.id,
-      userId: userKasir.id,
-      customerName: "Andi Prasetya",
-      customerPhone: "081234567890",
-      paymentMethod: "cash",
-      totalAmount: 210000,
-      status: "completed",
-      items: {
-        create: [
-          {
-            productId: p1.id,
-            productName: p1.name,
-            price: Number(p1.price),
-            qty: 1,
-            subtotal: 65000,
-          },
-          {
-            productId: p2.id,
-            productName: p2.name,
-            price: Number(p2.price),
-            qty: 1,
-            subtotal: 145000,
-          },
-        ],
+  // 4. Menu F&B. isService = dibuat saat dipesan (stok tidak dihitung).
+  const coffee = JSON.stringify([
+    { name: "Es", price: 0 },
+    { name: "Extra shot", price: 6000 },
+    { name: "Susu oat", price: 8000 },
+  ]);
+  const meal = JSON.stringify([
+    { name: "Telur", price: 5000 },
+    { name: "Ekstra pedas", price: 0 },
+  ]);
+  const menu: [string, string, number, string, number | null][] = [
+    ["Kopi Susu Senja", "Kopi", 22000, coffee, null],
+    ["Americano", "Kopi", 20000, coffee, null],
+    ["Matcha Latte", "Non-Kopi", 28000, "[]", null],
+    ["Teh Lemon", "Non-Kopi", 18000, "[]", null],
+    ["Nasi Goreng Kampung", "Makanan", 32000, meal, null],
+    ["Mie Goreng Jawa", "Makanan", 30000, meal, null],
+    ["Kentang Goreng", "Camilan", 18000, "[]", null],
+    ["Croissant Butter", "Camilan", 24000, "[]", 12],
+    ["Air Mineral", "Non-Kopi", 8000, "[]", 3],
+  ];
+  for (const [name, category, price, options, stock] of menu) {
+    await db.product.create({
+      data: {
+        tenantId: tenantDistro.id,
+        name,
+        category,
+        price,
+        options,
+        isService: stock === null,
+        stock: stock ?? 0,
       },
-    },
-  });
+    });
+  }
+  for (const [name, price] of [
+    ["Nasi Ayam Geprek", 23000],
+    ["Soto Ayam", 20000],
+    ["Es Teh Manis", 5000],
+  ] as const) {
+    await db.product.create({
+      data: { tenantId: tenantBarber.id, name, price, isService: true },
+    });
+  }
 
-  await db.transaction.create({
-    data: {
-      tenantId: tenantDistro.id,
-      userId: userOwner.id,
-      customerName: "Siti Rahmawati",
-      customerPhone: "081987654321",
-      paymentMethod: "qris",
-      totalAmount: 210000,
-      status: "completed",
-      items: {
-        create: [
-          {
-            productId: p3.id,
-            productName: p3.name,
-            price: Number(p3.price),
-            qty: 1,
-            subtotal: 210000,
-          },
-        ],
-      },
-    },
-  });
-
-  await db.transaction.create({
-    data: {
-      tenantId: tenantDistro.id,
-      userId: userSupervisor.id,
-      customerName: "Dewi Lestari",
-      customerPhone: "085611223344",
-      paymentMethod: "transfer",
-      totalAmount: 70000,
-      status: "completed",
-      items: {
-        create: [
-          {
-            productId: p5.id,
-            productName: p5.name,
-            price: Number(p5.price),
-            qty: 2,
-            subtotal: 70000,
-          },
-        ],
-      },
-    },
-  });
-
-  console.log("✅ Database ZII POS successfully seeded with:");
-  console.log("   - Subdomains: 'ziidistro', 'ziibarber'");
-  console.log(
-    "   - Dynamic Roles: 'Supervisor Toko', 'Admin Logistik & Stok', 'Kapster Senior'",
-  );
-  console.log(
-    "   - Users: owner@zii.id, supervisor@zii.id, kasir@zii.id, admin@zii.id (all pass: password123)",
-  );
+  console.log("✅ Seed selesai. Akun demo ada di packages/db/prisma/seed.ts");
 }
 
 main()

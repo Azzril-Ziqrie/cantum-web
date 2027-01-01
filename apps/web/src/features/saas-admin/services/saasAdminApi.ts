@@ -105,7 +105,7 @@ export interface GetTenantsResponse {
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 function getAuthHeaders() {
-  const token = getCookie("zii_auth_token");
+  const token = getCookie("op_auth_token");
   return {
     "Content-Type": "application/json",
     Authorization: token ? `Bearer ${token}` : "",

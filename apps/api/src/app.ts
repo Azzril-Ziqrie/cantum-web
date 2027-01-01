@@ -20,6 +20,7 @@ import { planRouter } from "./modules/plan/plan.routes";
 import { productRouter } from "./modules/product/product.routes";
 import { roleRouter } from "./modules/role/role.routes";
 import { saasAdminRouter } from "./modules/saas-admin/saas-admin.routes";
+import { shiftRouter } from "./modules/shift/shift.routes";
 import { subscriptionRouter } from "./modules/subscription/subscription.routes";
 import { tenantRouter } from "./modules/tenant/tenant.routes";
 import { transactionRouter } from "./modules/transaction/transaction.routes";
@@ -59,7 +60,7 @@ app.use(
 app.get("/health", (_req, res) => {
   res.json({
     status: "ok",
-    service: "ZII POS Modular Express API",
+    service: "Cantum OnePay Modular Express API",
     version: "2.0.0-saas",
     timestamp: new Date().toISOString(),
     docs: "/docs",
@@ -71,6 +72,7 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/tenants", tenantRouter);
 app.use("/api/v1/products", productRouter);
 app.use("/api/v1/transactions", transactionRouter);
+app.use("/api/v1/shifts", shiftRouter);
 app.use("/api/v1/plans", planRouter);
 app.use("/api/v1/roles", roleRouter);
 app.use("/api/v1/saas-admin", saasAdminRouter);

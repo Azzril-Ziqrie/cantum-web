@@ -49,7 +49,7 @@ export function TenantDetailView({ tenantId }: TenantDetailViewProps) {
 
           <Badge
             variant="purple"
-            className="text-[10px] font-black uppercase px-2.5 py-0.5"
+            className="text-[11px] font-black uppercase px-2.5 py-0.5"
           >
             SUPER ADMIN PORTAL
           </Badge>
@@ -86,7 +86,7 @@ export function TenantDetailView({ tenantId }: TenantDetailViewProps) {
                   <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200/80">
                     <Globe className="h-3.5 w-3.5" />
                     {detail.subdomain
-                      ? `${detail.subdomain}.ziipos.id`
+                      ? `${detail.subdomain}.onepay.test`
                       : "Root Domain"}
                   </span>
                   <span>•</span>

@@ -19,7 +19,7 @@ export function LicenseFeatureBadges({ plan }: LicenseFeatureBadgesProps) {
           <Users className="h-4 w-4" />
         </div>
         <div>
-          <p className="text-[10px] font-bold text-slate-400 uppercase">
+          <p className="text-[11px] font-bold text-slate-400 uppercase">
             Batas Kasir
           </p>
           <p className="text-xs font-extrabold text-slate-800">
@@ -33,7 +33,7 @@ export function LicenseFeatureBadges({ plan }: LicenseFeatureBadgesProps) {
           <Globe className="h-4 w-4" />
         </div>
         <div>
-          <p className="text-[10px] font-bold text-slate-400 uppercase">
+          <p className="text-[11px] font-bold text-slate-400 uppercase">
             White-Label Domain
           </p>
           <p className="text-xs font-extrabold text-slate-800">
@@ -47,7 +47,7 @@ export function LicenseFeatureBadges({ plan }: LicenseFeatureBadgesProps) {
           <FileSpreadsheet className="h-4 w-4" />
         </div>
         <div>
-          <p className="text-[10px] font-bold text-slate-400 uppercase">
+          <p className="text-[11px] font-bold text-slate-400 uppercase">
             Ekspor Excel / CSV
           </p>
           <p className="text-xs font-extrabold text-slate-800">

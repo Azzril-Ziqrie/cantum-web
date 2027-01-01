@@ -1,6 +1,6 @@
-# ZII POS — Frontend Application (`@zii/web`)
+# Cantum OnePay — Frontend Application (`@onepay/web`)
 
-Aplikasi Frontend ZII POS berbasis **Next.js 16 (App Router)** dengan **Feature-Driven Domain Architecture** dan **Custom Radix UI Primitives + Tailwind CSS Design System**.
+Aplikasi Frontend Cantum OnePay berbasis **Next.js 16 (App Router)** dengan **Feature-Driven Domain Architecture** dan **Custom Radix UI Primitives + Tailwind CSS Design System**.
 
 ---
 
@@ -36,7 +36,7 @@ apps/web/src/
 
 ```bash
 # Dari root monorepo:
-bun --filter '@zii/web' dev
+bun --filter '@onepay/web' dev
 ```
 
 Akses di browser: `http://localhost:3000`

@@ -1,4 +1,4 @@
-import type { Tenant } from "@zii/types";
+import type { Tenant } from "@onepay/types";
 import { fetchApi } from "../../../lib/api-client";
 
 export interface UpdateTenantPayload {
@@ -7,6 +7,8 @@ export interface UpdateTenantPayload {
   address?: string;
   receiptFooter?: string;
   logoUrl?: string;
+  taxPercent?: number;
+  servicePercent?: number;
 }
 
 export interface CashierUser {

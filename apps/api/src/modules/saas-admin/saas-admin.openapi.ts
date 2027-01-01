@@ -27,8 +27,8 @@ export const SaaSMetricsSchema = z
 export const AdminTenantItemSchema = z
   .object({
     id: z.string().openapi({ example: "tenant-01" }),
-    name: z.string().openapi({ example: "ZII Distro Studio" }),
-    subdomain: z.string().nullable().openapi({ example: "ziidistro" }),
+    name: z.string().openapi({ example: "OnePay Distro Studio" }),
+    subdomain: z.string().nullable().openapi({ example: "kopisenja" }),
     status: z.string().openapi({ example: "active" }),
     logoUrl: z.string().nullable().openapi({ example: null }),
     phone: z.string().nullable().openapi({ example: "081299887766" }),
@@ -74,7 +74,7 @@ registry.registerPath({
         "application/json": {
           schema: createSuccessResponseSchema(
             SaaSMetricsSchema,
-            "Berhasil mengambil metrik SaaS ZII POS",
+            "Berhasil mengambil metrik SaaS Cantum OnePay",
           ),
         },
       },

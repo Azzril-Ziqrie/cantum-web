@@ -1,9 +1,9 @@
 import crypto from "node:crypto";
-import { db } from "@zii/db";
+import { db } from "@onepay/db";
 import type {
   CheckoutSubscriptionInput,
   PaymentWebhookPayload,
-} from "@zii/types";
+} from "@onepay/types";
 import { env } from "../../config/env";
 import { EmailNotificationService } from "./email-notification.service";
 import { InvoicePdfService } from "./invoice-pdf.service";
@@ -265,7 +265,7 @@ export class SubscriptionService {
     });
 
     const paymentUrl = `https://app.sandbox.midtrans.com/snap/v2/vtweb/${invoice.id}`;
-    const qrisString = `00020101021226590014ID.ZIIPOS.WWW0118936009990000000000520454115802ID5910ZII POS SAAS6007JAKARTA62070703A01530336054${amount}5802ID6304`;
+    const qrisString = `00020101021226590014ID.ONEPAY.WWW0118936009990000000000520454115802ID5910Cantum OnePay SAAS6007JAKARTA62070703A01530336054${amount}5802ID6304`;
 
     return {
       invoiceId: invoice.id,
@@ -327,14 +327,23 @@ export class SubscriptionService {
       signatureToVerify,
     );
 
-    const isMockOrDev =
-      process.env.NODE_ENV !== "production" ||
-      signatureToVerify === "mock_signature" ||
-      !signatureToVerify ||
-      signatureToVerify.startsWith("abcdef");
+    if (!env.ALLOW_MOCK_PAYMENT) {
+      if (!signatureToVerify || !isValidSignature) {
+        throw new Error("Invalid payment signature key.");
+      }
+      if (Number(grossAmount) !== Number(invoice.amount)) {
+        throw new Error("Nominal pembayaran tidak sesuai tagihan.");
+      }
+    }
 
-    if (!isValidSignature && !isMockOrDev) {
-      throw new Error("Invalid payment signature key.");
+    // Notifikasi ulang untuk invoice lunas tidak memperpanjang lisensi lagi.
+    if (invoice.status === "paid") {
+      return {
+        success: true,
+        orderId,
+        status: "paid",
+        message: "Invoice sudah lunas sebelumnya.",
+      };
     }
 
     const isSuccess =
@@ -407,7 +416,7 @@ export class SubscriptionService {
       // 6. Dispatch Email Notification with PDF Invoice Attachment
       const emailResult =
         await EmailNotificationService.sendPaymentInvoiceEmail({
-          recipientEmail: ownerUser?.email || "owner@zii.id",
+          recipientEmail: ownerUser?.email || "owner@onepay.test",
           recipientName: ownerUser?.name || "Merchant Owner",
           tenantName: invoice.subscription.tenant.name,
           tenantSubdomain: invoice.subscription.tenant.subdomain,
@@ -462,7 +471,10 @@ export class SubscriptionService {
   /**
    * Retrieves and renders the PDF buffer for an existing invoice.
    */
-  static async getInvoicePdfBuffer(invoiceId: string): Promise<Buffer> {
+  static async getInvoicePdfBuffer(
+    invoiceId: string,
+    tenantId: string,
+  ): Promise<Buffer> {
     const invoice = await db.subscriptionInvoice.findUnique({
       where: { id: invoiceId },
       include: {
@@ -475,7 +487,7 @@ export class SubscriptionService {
       },
     });
 
-    if (!invoice) {
+    if (!invoice || invoice.subscription.tenantId !== tenantId) {
       throw new Error(`Invoice '${invoiceId}' tidak ditemukan.`);
     }
 

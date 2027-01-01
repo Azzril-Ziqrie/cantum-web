@@ -8,7 +8,7 @@ export class SaaSAdminController {
       const metrics = await SaaSAdminService.getMetrics();
       return ApiResponse.success(
         res,
-        "Berhasil mengambil metrik SaaS ZII POS",
+        "Berhasil mengambil metrik SaaS Cantum OnePay",
         metrics,
       );
     } catch (error: unknown) {

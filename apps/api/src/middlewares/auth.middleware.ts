@@ -36,8 +36,12 @@ export function authMiddleware(
     req.userId = decoded.userId;
     req.userRole = decoded.role;
 
-    // If tenantId was not already resolved, use token's tenantId
-    if (!req.tenantId || req.tenantId === "tenant-default") {
+    // Toko selalu diambil dari token. Header hanya boleh mengganti untuk super admin.
+    if (
+      decoded.role !== "superadmin" ||
+      !req.tenantId ||
+      req.tenantId === "tenant-default"
+    ) {
       req.tenantId = decoded.tenantId;
     }
 

@@ -25,7 +25,7 @@ export function TenantDetailStats({ detail }: TenantDetailStatsProps) {
       iconBg: "bg-blue-50 text-blue-600 border-blue-200/80",
     },
     {
-      label: "Total Produk & Jasa",
+      label: "Total Menu",
       value: String(detail.totalProducts),
       desc: "Item Katalog Toko",
       icon: Package,

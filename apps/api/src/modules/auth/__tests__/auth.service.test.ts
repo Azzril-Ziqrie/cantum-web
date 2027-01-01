@@ -1,16 +1,16 @@
 import { describe, expect, it, mock } from "bun:test";
 import { AuthService } from "@/modules/auth/auth.service";
 
-mock.module("@zii/db", () => ({
+mock.module("@onepay/db", () => ({
   db: {
     user: {
       findUnique: async (args: { where: { email: string } }) => {
-        if (args.where.email === "existing@zii.id") {
+        if (args.where.email === "existing@onepay.test") {
           return {
             id: "user-1",
             tenantId: "tenant-1",
             name: "Existing User",
-            email: "existing@zii.id",
+            email: "existing@onepay.test",
             passwordHash: "$2b$10$xyz",
             role: "owner",
           };
@@ -68,7 +68,7 @@ describe("AuthService Unit Tests", () => {
   it("should validate empty email/password or invalid credentials on login", async () => {
     try {
       await AuthService.login({
-        email: "invalid@zii.id",
+        email: "invalid@onepay.test",
         password: "wrongpassword",
       });
       expect(true).toBe(false);
@@ -82,7 +82,7 @@ describe("AuthService Unit Tests", () => {
 
   it("should validate and check subdomain availability", async () => {
     // Valid subdomain
-    const res1 = await AuthService.checkSubdomainAvailability("ziistore");
+    const res1 = await AuthService.checkSubdomainAvailability("tokoku");
     expect(res1.isAvailable).toBe(true);
 
     // Empty or too short
@@ -97,10 +97,10 @@ describe("AuthService Unit Tests", () => {
 
   it("should register tenant successfully", async () => {
     const mockTenantData = {
-      tenantName: "ZII Test Store",
-      subdomain: "ziitest",
+      tenantName: "OnePay Test Store",
+      subdomain: "tokotes",
       ownerName: "Zaqi Test",
-      email: `test-${Date.now()}@zii.id`,
+      email: `test-${Date.now()}@onepay.test`,
       password: "password123",
       phone: "081299887766",
       address: "Jl. Test No. 1",

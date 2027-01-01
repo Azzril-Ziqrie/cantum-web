@@ -23,7 +23,7 @@ export function LandingFeatures() {
       icon: ShoppingBag,
       title: "Mesin Kasir POS Cepat & Responsif",
       description:
-        "Input transaksi dalam hitungan detik. Mendukung pencarian barcode, kategori retail & jasa, serta kalkulator kembalian tunai otomatis.",
+        "Input transaksi dalam hitungan detik. Kategori menu, tambahan dan catatan per item, nomor meja, serta hitung kembalian otomatis.",
       badge: "Utama",
     },
     {
@@ -37,7 +37,7 @@ export function LandingFeatures() {
       icon: Globe,
       title: "Subdomain Toko Terisolasi Mandiri",
       description:
-        "Setiap merchant mendapatkan URL subdomain toko sendiri (contoh: tokoanda.ziipos.com) dengan sesi data yang terisolasi 100% aman.",
+        "Setiap merchant mendapatkan URL subdomain toko sendiri (contoh: tokoanda.onepay.test) dengan sesi data yang terisolasi 100% aman.",
       badge: "SaaS",
     },
     {
@@ -99,7 +99,7 @@ export function LandingFeatures() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300 shadow-2xs">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                    <span className="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                       {f.badge}
                     </span>
                   </div>

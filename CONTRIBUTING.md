@@ -1,6 +1,6 @@
-# ZII POS — Engineering Code Rules & Conventions 📜
+# Cantum OnePay — Engineering Code Rules & Conventions 📜
 
-Dokumen ini berisi standar koding, aturan monorepo, dan konvensi pengembangan software untuk tim ZII (**Zaqi, Isyadi, Ilham**).
+Dokumen ini berisi standar koding, aturan monorepo, dan konvensi pengembangan software untuk tim OnePay (**Zaqi, Isyadi, Ilham**).
 
 ---
 
@@ -15,7 +15,7 @@ Dokumen ini berisi standar koding, aturan monorepo, dan konvensi pengembangan so
 
 ---
 
-## 📌 Rekap Alokasi & Penyelesaian Tugas Tim ZII
+## 📌 Rekap Alokasi & Penyelesaian Tugas Tim OnePay
 
 ### 🚀 Sprint 2 (v1.1.0 — Completed 100%):
 - **Zaqi (Integration & Hardware Architecture Lead):**

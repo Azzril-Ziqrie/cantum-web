@@ -89,7 +89,7 @@ export function StepPlanSelection({
                 }`}
               >
                 {isPro && (
-                  <span className="absolute -top-3 right-4 bg-emerald-600 text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                  <span className="absolute -top-3 right-4 bg-emerald-600 text-white text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                     <Sparkles className="h-3 w-3" /> Paling Populer
                   </span>
                 )}
@@ -140,13 +140,13 @@ export function StepPlanSelection({
                     {plan.price === 0 && (
                       <Badge
                         variant="amber"
-                        className="text-[10px] py-0.5 font-bold"
+                        className="text-[11px] py-0.5 font-bold"
                       >
                         Trial 14 Hari
                       </Badge>
                     )}
                     {plan.allowWhiteLabel && (
-                      <Badge variant="blue" className="text-[10px] py-0.5">
+                      <Badge variant="blue" className="text-[11px] py-0.5">
                         White-Label
                       </Badge>
                     )}

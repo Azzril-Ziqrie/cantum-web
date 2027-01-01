@@ -27,7 +27,7 @@ export function TenantTableRow({
   onOpenDetailModal,
 }: TenantTableRowProps) {
   const storeSubdomain = tenant.subdomain
-    ? `${tenant.subdomain}.ziipos.id`
+    ? `${tenant.subdomain}.onepay.test`
     : null;
 
   return (
@@ -77,7 +77,7 @@ export function TenantTableRow({
                       ? "purple"
                       : "blue"
                 }
-                className="text-[10px] uppercase font-black px-2 py-0.5"
+                className="text-[11px] uppercase font-black px-2 py-0.5"
               >
                 {tenant.subscription.planCode}
               </Badge>

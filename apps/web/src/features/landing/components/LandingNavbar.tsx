@@ -14,16 +14,16 @@ export function LandingNavbar() {
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3">
           <img
-            src="/logo-zii-pos.png"
-            alt="ZII POS Logo"
+            src="/logo.png"
+            alt="Cantum OnePay Logo"
             className="h-11 w-11 object-contain"
           />
           <div>
             <span className="text-xl font-black text-slate-900 tracking-tight block leading-none">
-              ZII <span className="text-emerald-600">POS</span>
+              Cantum <span className="text-emerald-600">OnePay</span>
             </span>
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-              Smart Cloud POS SaaS
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              Kasir Resto & Kafe
             </span>
           </div>
         </Link>

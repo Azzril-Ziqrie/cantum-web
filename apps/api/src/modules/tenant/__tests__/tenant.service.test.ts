@@ -1,7 +1,7 @@
 import { describe, expect, it, mock } from "bun:test";
 import { TenantService } from "@/modules/tenant/tenant.service";
 
-mock.module("@zii/db", () => ({
+mock.module("@onepay/db", () => ({
   db: {
     tenant: {
       findUnique: async (args: {
@@ -10,9 +10,9 @@ mock.module("@zii/db", () => ({
         if (args.where.subdomain === "notfound") return null;
         return {
           id: args.where.id || "tenant-test-01",
-          name: "ZII Distro Studio",
-          subdomain: args.where.subdomain || "ziidistro",
-          logoUrl: "https://zii.id/logo.png",
+          name: "OnePay Distro Studio",
+          subdomain: args.where.subdomain || "kopisenja",
+          logoUrl: "https://onepay.test/logo.png",
           phone: "08123456789",
           address: "Jl. Sudirman No. 1",
           receiptFooter: "Terima kasih!",
@@ -24,7 +24,7 @@ mock.module("@zii/db", () => ({
         data: Record<string, unknown>;
       }) => ({
         id: args.where.id,
-        name: args.data.name || "ZII Updated Store",
+        name: args.data.name || "OnePay Updated Store",
         phone: args.data.phone || "0899-8877-6655",
         logoUrl: args.data.logoUrl || null,
         address: "Jl. Sudirman No. 1",
@@ -37,14 +37,14 @@ mock.module("@zii/db", () => ({
         {
           id: "usr-01",
           name: "Owner Zaki",
-          email: "owner@zii.id",
+          email: "owner@onepay.test",
           role: "owner",
           createdAt: new Date(),
         },
       ],
       findUnique: async (args: { where: { email: string } }) => {
-        if (args.where.email === "exists@zii.id") {
-          return { id: "usr-99", email: "exists@zii.id" };
+        if (args.where.email === "exists@onepay.test") {
+          return { id: "usr-99", email: "exists@onepay.test" };
         }
         return null;
       },
@@ -98,9 +98,9 @@ describe("TenantService Unit Tests", () => {
   });
 
   it("should return tenant by subdomain", async () => {
-    const tenant = await TenantService.getTenantBySubdomain("ziidistro");
+    const tenant = await TenantService.getTenantBySubdomain("kopisenja");
     expect(tenant).toBeDefined();
-    expect(tenant.subdomain).toBe("ziidistro");
+    expect(tenant.subdomain).toBe("kopisenja");
   });
 
   it("should throw error if tenant subdomain not found", async () => {
@@ -111,13 +111,13 @@ describe("TenantService Unit Tests", () => {
 
   it("should update tenant profile settings", async () => {
     const updated = await TenantService.updateTenantProfile("tenant-test-01", {
-      name: "ZII Updated Store",
+      name: "OnePay Updated Store",
       phone: "0899-8877-6655",
-      logoUrl: "https://zii.id/logo.png",
+      logoUrl: "https://onepay.test/logo.png",
     });
 
     expect(updated).toBeDefined();
-    expect(updated.name).toBe("ZII Updated Store");
+    expect(updated.name).toBe("OnePay Updated Store");
   });
 
   it("should return cashier list with plan quota info", async () => {
@@ -131,12 +131,12 @@ describe("TenantService Unit Tests", () => {
   it("should create new cashier within quota", async () => {
     const newCashier = await TenantService.createCashier("tenant-test-01", {
       name: "Kasir Baru",
-      email: "kasirbaru@zii.id",
+      email: "kasirbaru@onepay.test",
       password: "password123",
     });
 
     expect(newCashier).toBeDefined();
-    expect(newCashier.email).toBe("kasirbaru@zii.id");
+    expect(newCashier.email).toBe("kasirbaru@onepay.test");
     expect(newCashier.role).toBe("cashier");
   });
 
@@ -144,7 +144,7 @@ describe("TenantService Unit Tests", () => {
     expect(
       TenantService.createCashier("tenant-test-01", {
         name: "Kasir Duplikat",
-        email: "exists@zii.id",
+        email: "exists@onepay.test",
         password: "password123",
       }),
     ).rejects.toThrow("sudah terdaftar");

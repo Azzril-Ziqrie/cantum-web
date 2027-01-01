@@ -1,4 +1,4 @@
-# 🗺️ ZII POS Developer Specification: User Flows & Architecture
+# 🗺️ Cantum OnePay Developer Specification: User Flows & Architecture
 
 Dokumen ini adalah **panduan resmi arsitektur dan alur kerja pengguna (*User Flow*)** untuk pengembang (*developers*) dalam mengimplementasikan dan mengembangkan fitur:
 1. **User Flow 1:** Pendaftaran & Setup Merchant Pertama Kali (*Subdomain Onboarding & Plan Selection*).
@@ -8,11 +8,11 @@ Dokumen ini adalah **panduan resmi arsitektur dan alur kerja pengguna (*User Flo
 
 ## 🏗️ 1. Arsitektur Multi-Tenant & RBAC Overview
 
-ZII POS v2.0 menggunakan arsitektur **Multi-Tenant Subdomain Partitioning** yang dipadukan dengan **Dynamic RBAC (Role-Based Access Control)**.
+Cantum OnePay v2.0 menggunakan arsitektur **Multi-Tenant Subdomain Partitioning** yang dipadukan dengan **Dynamic RBAC (Role-Based Access Control)**.
 
 ```mermaid
 graph TD
-    User["Merchant / Kasir / Owner"] -->|Akses Domain / Subdomain| Cloudflare["Cloudflare DNS (*.ziipos.com)"]
+    User["Merchant / Kasir / Owner"] -->|Akses Domain / Subdomain| Cloudflare["Cloudflare DNS (*.onepay.test)"]
     Cloudflare -->|Forward Request| Frontend["Next.js 16 Web App (Turbopack)"]
     Frontend -->|API Request + x-tenant-subdomain / JWT| Backend["Express.js API Engine"]
     Backend -->|1. tenant.middleware.ts| TenantResolver["Tenant Context Resolver (subdomain / id)"]
@@ -36,14 +36,14 @@ sequenceDiagram
     participant UI as Next.js Web (Register/Onboarding)
     participant API as Express API (/api/v1/auth)
     participant DB as PostgreSQL Database
-    participant Sub as Subdomain Router (*.ziipos.com)
+    participant Sub as Subdomain Router (*.onepay.test)
 
     Owner->>UI: 1. Input Nama Toko & Subdomain (cth: "distrojaya")
     UI->>API: 2. GET /api/v1/auth/check-subdomain?subdomain=distrojaya (Debounced 400ms)
     API->>DB: 3. Cek ketersediaan di tabel tenants & reserved list
     DB-->>API: 4. Subdomain tersedia
     API-->>UI: 5. 200 OK (isAvailable: true, message: "Subdomain tersedia!")
-    UI-->>Owner: 6. Tampilkan Indikator Hijau (distrojaya.ziipos.com)
+    UI-->>Owner: 6. Tampilkan Indikator Hijau (distrojaya.onepay.test)
 
     Owner->>UI: 7. Pilih Paket Langganan (Starter / Pro / Enterprise)
     Owner->>UI: 8. Lengkapi Data Owner (Nama, Email, Password, No HP)
@@ -56,7 +56,7 @@ sequenceDiagram
     API-->>UI: 13. 201 Created (JWT Token, Data Tenant, Data User)
 
     UI->>UI: 14. Simpan Session Token (LocalStorage & Cookie Domain)
-    UI->>Sub: 15. Redirect ke https://distrojaya.ziipos.com/onboarding atau /pos
+    UI->>Sub: 15. Redirect ke https://distrojaya.onepay.test/onboarding atau /pos
     Sub-->>Owner: 16. Merchant Dashboard Aktif & Siap Digunakan
 ```
 
@@ -102,7 +102,7 @@ sequenceDiagram
 - **Request Body:**
 ```json
 {
-  "tenantName": "ZII Distro & Apparel Studio",
+  "tenantName": "OnePay Distro & Apparel Studio",
   "subdomain": "distrojaya",
   "planId": "plan-uuid-pro",
   "ownerName": "Ahmad Zaqi",
@@ -116,12 +116,12 @@ sequenceDiagram
 ```json
 {
   "success": true,
-  "message": "Pendaftaran Merchant ZII POS berhasil!",
+  "message": "Pendaftaran Merchant Cantum OnePay berhasil!",
   "data": {
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "tenant": {
       "id": "tenant-uuid-123",
-      "name": "ZII Distro & Apparel Studio",
+      "name": "OnePay Distro & Apparel Studio",
       "subdomain": "distrojaya",
       "phone": "081299887766",
       "address": "Jl. Merdeka No. 45, Jakarta"
@@ -173,7 +173,7 @@ sequenceDiagram
     API-->>UI: 14. Staf baru berhasil ditambahkan
 
     Note over Kasir,POS: Tahap 3: Akses Kasir dengan Evaluasi Izin Real-Time
-    Kasir->>POS: 15. Login di distrojaya.ziipos.com & Buka Kasir POS
+    Kasir->>POS: 15. Login di distrojaya.onepay.test & Buka Kasir POS
     Kasir->>POS: 16. Klik tombol "Diskon Khusus"
     POS->>API: 17. POST /api/v1/transactions (Apply Discount)
     API->>API: 18. requirePermission("pos:discount") Evaluasi:
@@ -200,7 +200,7 @@ sequenceDiagram
 | | `roles:manage` | Kelola Role & Hak Akses | Membuat dan mengatur permission matriks role dinamis toko. |
 | | `settings:manage` | Pengaturan Profil & Struk | Mengatur logo struk, nama toko, footer nota, dan alamat. |
 | | `billing:manage` | Kelola Langganan SaaS | Melakukan upgrade paket, checkout perpanjangan, & unduh invoice. |
-| **Super Admin** | `saas:admin` | SaaS Platform Admin | Manajemen multi-tenant global & paket platform ZII POS (`*` wildcard). |
+| **Super Admin** | `saas:admin` | SaaS Platform Admin | Manajemen multi-tenant global & paket platform Cantum OnePay (`*` wildcard). |
 
 ### 3.3 Kontrak API Manajemen Role (`/api/v1/roles`)
 
@@ -342,8 +342,8 @@ Sebelum membuat Pull Request atau merilis perubahan:
 - [ ] Jalankan unit test RBAC: `bun test apps/api/src/modules/role/`
 - [ ] Jalankan isolasi cross-tenant test: `bun test apps/api/src/modules/role/__tests__/cross-tenant-rbac.test.ts`
 - [ ] Jalankan seluruh suite test monorepo: `bun test`
-- [ ] Pastikan Next.js build sukses: `bun --filter '@zii/web' build`
+- [ ] Pastikan Next.js build sukses: `bun --filter '@onepay/web' build`
 - [ ] Cek Scalar API Docs di browser: `http://localhost:3001/docs`
 
 ---
-*Dokumen ini dipelihara oleh tim ZII POS Core Engine. Versi: 2.0.0-enterprise.*
+*Dokumen ini dipelihara oleh tim Cantum OnePay Core Engine. Versi: 2.0.0-enterprise.*

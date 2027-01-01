@@ -1,5 +1,5 @@
 /**
- * Subdomain Utility for Multi-Tenant ZII POS
+ * Subdomain Utility for Multi-Tenant Cantum OnePay
  * Extracts and normalizes tenant subdomains from incoming request hostnames.
  */
 
@@ -18,11 +18,11 @@ const RESERVED_SUBDOMAINS = new Set([
  * Extracts the tenant subdomain from a hostname or host header.
  *
  * Supported formats:
- * - "distro.ziipos.com" -> "distro"
+ * - "distro.onepay.test" -> "distro"
  * - "distro.localhost:3000" -> "distro"
  * - "distro.localhost" -> "distro"
- * - "ziipos.com" / "localhost:3000" / "127.0.0.1:3000" -> null
- * - "www.ziipos.com" / "app.ziipos.com" -> null (reserved)
+ * - "onepay.test" / "localhost:3000" / "127.0.0.1:3000" -> null
+ * - "www.onepay.test" / "app.onepay.test" -> null (reserved)
  */
 export function extractSubdomain(
   hostHeader: string | null | undefined,
@@ -48,7 +48,7 @@ export function extractSubdomain(
     return subdomain && !RESERVED_SUBDOMAINS.has(subdomain) ? subdomain : null;
   }
 
-  // Standard domain parts: e.g. "distro.ziipos.com"
+  // Standard domain parts: e.g. "distro.onepay.test"
   const parts = host.split(".");
   if (parts.length >= 3) {
     const subdomain = parts[0];

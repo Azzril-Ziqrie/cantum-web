@@ -28,7 +28,7 @@ export function useLoginForm() {
       return res;
     },
     onSuccess: (result) => {
-      toast.success("Berhasil masuk ke ZII POS!");
+      toast.success("Berhasil masuk ke Cantum OnePay!");
 
       const role = result?.user?.role;
       const subdomain = result?.tenant?.subdomain;
@@ -43,20 +43,11 @@ export function useLoginForm() {
           return;
         }
 
-        // If user logged in from root domain (localhost:3000) and has a tenant subdomain (e.g. ziidistro)
         if (
           subdomain &&
-          (hostname === "localhost" || hostname === "127.0.0.1")
+          (hostname === "onepay.test" || hostname === "www.onepay.test")
         ) {
-          window.location.href = `${protocol}//${subdomain}.localhost${port}/pos`;
-          return;
-        }
-
-        if (
-          subdomain &&
-          (hostname === "ziipos.com" || hostname === "www.ziipos.com")
-        ) {
-          window.location.href = `${protocol}//${subdomain}.ziipos.com/pos`;
+          window.location.href = `${protocol}//${subdomain}.onepay.test/pos`;
           return;
         }
 

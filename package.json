@@ -1,5 +1,5 @@
 {
-  "name": "zii-pos-monorepo",
+  "name": "onepay-pos-monorepo",
   "version": "1.1.0",
   "private": true,
   "workspaces": ["apps/*", "packages/*"],
@@ -10,9 +10,9 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
-    "db:push": "bun --filter '@zii/db' db:push",
-    "db:generate": "bun --filter '@zii/db' db:generate",
-    "db:seed": "bun --filter '@zii/db' seed"
+    "db:push": "bun --filter '@onepay/db' db:push",
+    "db:generate": "bun --filter '@onepay/db' db:generate",
+    "db:seed": "bun --filter '@onepay/db' seed"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",

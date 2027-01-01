@@ -14,12 +14,12 @@ export function Navbar({ merchantName, cashierName }: NavbarProps) {
     <header className="flex items-center justify-between bg-white px-6 py-4 shadow-xs border-b border-slate-200">
       <div className="flex items-center space-x-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 font-bold text-white shadow-md">
-          ZII
+          OnePay
         </div>
         <div>
           <h1 className="text-lg font-bold text-slate-800">{merchantName}</h1>
           <p className="text-xs text-slate-500">
-            ZII POS White-Label • Enterprise Modular
+            Cantum OnePay White-Label • Enterprise Modular
           </p>
         </div>
       </div>

@@ -66,7 +66,7 @@ export function CashierManagement() {
   return (
     <div className="space-y-6">
       {/* Quota & Plan Summary Card */}
-      <Card className="rounded-2xl border border-slate-200 bg-linear-to-r from-emerald-50/50 via-white to-slate-50 p-6 shadow-xs">
+      <Card className="rounded-2xl border border-slate-200 bg-gradient-to-r from-emerald-50/50 via-white to-slate-50 p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -179,28 +179,28 @@ export function CashierManagement() {
                           {isSuperadmin ? (
                             <Badge
                               variant="purple"
-                              className="text-[10px] font-extrabold uppercase bg-purple-100 text-purple-800"
+                              className="text-[11px] font-extrabold uppercase bg-purple-100 text-purple-800"
                             >
                               Super Admin
                             </Badge>
                           ) : isOwner ? (
                             <Badge
                               variant="emerald"
-                              className="text-[10px] font-extrabold uppercase"
+                              className="text-[11px] font-extrabold uppercase"
                             >
                               Owner (Pemilik Toko)
                             </Badge>
                           ) : customRoleName ? (
                             <Badge
                               variant="blue"
-                              className="text-[10px] font-extrabold uppercase bg-blue-100 text-blue-800 border-blue-200"
+                              className="text-[11px] font-extrabold uppercase bg-blue-100 text-blue-800 border-blue-200"
                             >
                               {customRoleName}
                             </Badge>
                           ) : (
                             <Badge
                               variant="slate"
-                              className="text-[10px] font-extrabold uppercase bg-slate-100 text-slate-700"
+                              className="text-[11px] font-extrabold uppercase bg-slate-100 text-slate-700"
                             >
                               Kasir Standar
                             </Badge>

@@ -1,7 +1,7 @@
 "use client";
 
+import type { CreateTransactionInput } from "@onepay/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { CreateTransactionInput } from "@zii/types";
 import { toast } from "sonner";
 import { parseApiErrorMessage } from "../../../lib/form-helpers";
 import { PosApiService } from "../services/posApi";

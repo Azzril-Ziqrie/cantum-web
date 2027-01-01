@@ -26,88 +26,53 @@ const mockTransactions = [
   },
 ];
 
-mock.module("@zii/db", () => ({
+const product = {
+  id: "p1",
+  tenantId: "tenant-test-01",
+  name: "Kopi Susu",
+  price: 65000,
+  stock: 50,
+  isService: false,
+  options: JSON.stringify([{ name: "Extra shot", price: 5000 }]),
+};
+const state = { shiftOpen: true, stockOk: true };
+
+mock.module("@onepay/db", () => ({
   db: {
     tenant: {
-      findUnique: async () => ({ id: "tenant-test-01", name: "Test Store" }),
-      findFirst: async () => ({ id: "tenant-test-01", name: "Test Store" }),
-      create: async () => ({ id: "tenant-test-01", name: "Test Store" }),
-    },
-    user: {
-      findFirst: async () => ({
-        id: "user-test-01",
-        tenantId: "tenant-test-01",
+      findUnique: async () => ({
+        id: "tenant-test-01",
+        taxPercent: 10,
+        servicePercent: 0,
       }),
-      create: async () => ({ id: "user-test-01", tenantId: "tenant-test-01" }),
     },
     product: {
-      findMany: async () => [
-        {
-          id: "p1",
-          tenantId: "tenant-test-01",
-          name: "Kaos Polos Cotton 30s",
-          price: 65000,
-          stock: 50,
-          isService: false,
-        },
-      ],
-      updateMany: async () => ({ count: 1 }),
+      findMany: async () => [product],
     },
     transaction: {
       findMany: async () => mockTransactions,
       count: async () => mockTransactions.length,
-      create: async (args: { data: Record<string, unknown> }) => ({
-        id: "trx-new",
-        tenantId: args.data.tenantId,
-        userId: args.data.userId,
-        customerName: args.data.customerName,
-        paymentMethod: args.data.paymentMethod,
-        totalAmount: args.data.totalAmount,
-        status: "completed",
-        createdAt: new Date(),
-        items: [
-          {
-            id: "ti-new",
-            transactionId: "trx-new",
-            productId: "p1",
-            productName: "Kaos Polos Cotton 30s",
-            price: 65000,
-            qty: 2,
-            subtotal: 130000,
-          },
-        ],
-      }),
     },
-    $transaction: async (fn: (tx: unknown) => unknown) => {
-      return await fn({
-        transaction: {
-          create: async (args: { data: Record<string, unknown> }) => ({
-            id: "trx-new",
-            tenantId: args.data.tenantId,
-            userId: args.data.userId,
-            customerName: args.data.customerName,
-            paymentMethod: args.data.paymentMethod,
-            totalAmount: args.data.totalAmount,
-            status: "completed",
-            createdAt: new Date(),
-            items: [
-              {
-                id: "ti-new",
-                transactionId: "trx-new",
-                productId: "p1",
-                productName: "Kaos Polos Cotton 30s",
-                price: 65000,
-                qty: 2,
-                subtotal: 130000,
-              },
-            ],
-          }),
-        },
-        product: {
+    $transaction: async (fn: (tx: unknown) => unknown) =>
+      fn({
+        shift: {
+          findFirst: async () => (state.shiftOpen ? { id: "s1" } : null),
           updateMany: async () => ({ count: 1 }),
         },
-      });
-    },
+        product: {
+          updateMany: async () => ({ count: state.stockOk ? 1 : 0 }),
+        },
+        transaction: {
+          create: async (args: {
+            data: Record<string, unknown> & { items: { create: unknown[] } };
+          }) => ({
+            ...args.data,
+            id: "trx-new",
+            createdAt: new Date(),
+            items: args.data.items.create,
+          }),
+        },
+      }),
   },
 }));
 
@@ -134,6 +99,7 @@ describe("TransactionService Unit Tests", () => {
         userId: "user-test-01",
         customerName: "Budi Test",
         paymentMethod: "cash",
+        cashReceived: 200000,
         items: [{ productId: "p1", qty: 2 }],
       },
     );
@@ -141,7 +107,8 @@ describe("TransactionService Unit Tests", () => {
     expect(result).toBeDefined();
     expect(result).toHaveProperty("totalAmount");
     expect(result.customerName).toBe("Budi Test");
-    expect(result.totalAmount).toBe(130000);
+    expect(result.subtotal).toBe(130000);
+    expect(result.totalAmount).toBe(143000);
   });
 
   it("should return paginated transaction history with meta info", async () => {
@@ -166,5 +133,51 @@ describe("TransactionService Unit Tests", () => {
     expect(result).toBeDefined();
     expect(result.data.length).toBeGreaterThan(0);
     expect(result.data[0].paymentMethod).toBe("cash");
+  });
+
+  const sell = (extra: Record<string, unknown> = {}) =>
+    TransactionService.createTransaction("tenant-test-01", {
+      userId: "user-test-01",
+      paymentMethod: "cash",
+      cashReceived: 500000,
+      items: [{ productId: "p1", qty: 1 }],
+      ...extra,
+    });
+
+  it("should add option price to the line", async () => {
+    const result = await sell({
+      items: [{ productId: "p1", qty: 1, options: ["Extra shot"] }],
+    });
+    expect(result.subtotal).toBe(70000);
+  });
+
+  it("should reject negative or fractional quantity", async () => {
+    for (const qty of [-5, 0, 1.5]) {
+      await expect(sell({ items: [{ productId: "p1", qty }] })).rejects.toThrow(
+        "Jumlah item",
+      );
+    }
+  });
+
+  it("should reject unknown product and unknown option", async () => {
+    await expect(
+      sell({ items: [{ productId: "nope", qty: 1 }] }),
+    ).rejects.toThrow("tidak ditemukan");
+    await expect(
+      sell({ items: [{ productId: "p1", qty: 1, options: ["Gratis"] }] }),
+    ).rejects.toThrow("tidak ada");
+  });
+
+  it("should reject insufficient cash", async () => {
+    await expect(sell({ cashReceived: 1000 })).rejects.toThrow("kurang");
+  });
+
+  it("should reject sale without open shift or stock", async () => {
+    state.shiftOpen = false;
+    await expect(sell()).rejects.toThrow("Buka shift");
+    state.shiftOpen = true;
+    state.stockOk = false;
+    await expect(sell()).rejects.toThrow("Stok");
+    state.stockOk = true;
   });
 });

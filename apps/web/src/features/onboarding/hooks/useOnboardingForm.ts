@@ -106,7 +106,7 @@ export function useOnboardingForm() {
       });
 
       toast.success(
-        `Selamat! Toko ${storeData.tenantName} berhasil didaftarkan. Selamat datang di ZII POS!`,
+        `Selamat! Toko ${storeData.tenantName} berhasil didaftarkan. Selamat datang di Cantum OnePay!`,
       );
 
       // 2. Redirect to Kasir POS

@@ -3,7 +3,7 @@ import React from "react";
 import { LoginForm } from "../../features/auth/components/LoginForm";
 
 export const metadata: Metadata = {
-  title: "Masuk — ZII POS",
+  title: "Masuk — Cantum OnePay",
   description: "Masuk ke sistem kasir toko Anda",
 };
 

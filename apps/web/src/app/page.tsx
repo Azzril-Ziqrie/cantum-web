@@ -17,7 +17,7 @@ export default function RootHomePage() {
       <footer className="border-t border-slate-200/80 bg-slate-50 py-8 px-4 text-center text-xs text-slate-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-semibold text-slate-600">
-            &copy; {new Date().getFullYear()} ZII POS Platform. All rights
+            &copy; {new Date().getFullYear()} Cantum OnePay Platform. All rights
             reserved.
           </p>
           <div className="flex items-center gap-6 font-semibold">

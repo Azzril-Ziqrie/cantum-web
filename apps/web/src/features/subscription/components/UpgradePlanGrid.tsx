@@ -71,7 +71,7 @@ export function UpgradePlanGrid({
             <span>Tahunan (Yearly)</span>
             <Badge
               variant="emerald"
-              className="text-[9px] px-2 py-0.5 font-black"
+              className="text-[11px] px-2 py-0.5 font-black"
             >
               HEMAT 2 BULAN
             </Badge>

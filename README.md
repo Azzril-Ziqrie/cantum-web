@@ -1,12 +1,12 @@
-# ZII POS — General Retail & Service White-Label POS Monorepo 🚀
+# Cantum OnePay — General Retail & Service White-Label POS Monorepo 🚀
 
-![ZII POS Banner](https://img.shields.io/badge/Stack-Bun_Monorepo_%7C_Next.js_16_%7C_Express_TS_%7C_Prisma_v6_%7C_Radix_UI-0f172a?style=for-the-badge&logo=bun)
+![Cantum OnePay Banner](https://img.shields.io/badge/Stack-Bun_Monorepo_%7C_Next.js_16_%7C_Express_TS_%7C_Prisma_v6_%7C_Radix_UI-0f172a?style=for-the-badge&logo=bun)
 ![License](https://img.shields.io/badge/License-MIT-emerald?style=for-the-badge)
 ![Version](https://img.shields.io/badge/Release-v2.0.0--saas-blue?style=for-the-badge)
 ![Testing](https://img.shields.io/badge/Unit_Tests-31_PASS_(100%25)-emerald?style=for-the-badge)
 
 
-Dokumentasi monorepo resmi untuk **ZII POS** — Aplikasi Point of Sale (POS) Multi-Tenant & White-Label untuk Toko Ritel General dan Penyedia Jasa (Laundry, Barbershop, Repair, Distro, dll).
+Dokumentasi monorepo resmi untuk **Cantum OnePay** — Aplikasi Point of Sale (POS) Multi-Tenant & White-Label untuk Toko Ritel General dan Penyedia Jasa (Laundry, Barbershop, Repair, Distro, dll).
 
 ---
 
@@ -15,7 +15,7 @@ Dokumentasi monorepo resmi untuk **ZII POS** — Aplikasi Point of Sale (POS) Mu
 Dikembangkan dengan arsitektur **Bun Workspaces Monorepo** performa tinggi:
 
 ```text
-zii-pos/
+onepay-pos/
 ├── apps/
 │   ├── api/          # Express.js REST API (TypeScript + Bun Runtime + Zod OpenAPI)
 │   └── web/          # Next.js 16 (App Router + Turbopack + Radix UI + WebUSB ESC/POS)
@@ -25,7 +25,7 @@ zii-pos/
 ├── PRD.md            # Product & Technical Requirement Document
 ├── TESTING_GUIDE.md  # Guide & Strategy Testing (15 Bun Unit Tests)
 ├── GIT_PUSH_GUIDE.md # Panduan Developer Git & Push
-└── CONTRIBUTING.md   # Code Rules & Conventions Tim ZII
+└── CONTRIBUTING.md   # Code Rules & Conventions Tim OnePay
 ```
 
 ---
@@ -54,7 +54,7 @@ zii-pos/
 ### 2. Clone & Install Dependencies:
 ```bash
 git clone https://github.com/akhmadzaqiriyadi/zii-pos.git
-cd zii-pos
+cd onepay-pos
 bun install
 ```
 

@@ -152,7 +152,7 @@ export function Calendar({
     >
       {/* Range Mode Instruction Banner */}
       {isRangeMode && (
-        <div className="mb-2.5 px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700 text-center">
+        <div className="mb-2.5 px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[11px] font-bold text-emerald-700 text-center">
           {!startDate
             ? "Pilih Tanggal Mulai"
             : !endDate
@@ -189,7 +189,7 @@ export function Calendar({
         {DAY_NAMES.map((day) => (
           <span
             key={day}
-            className="text-[10px] font-bold uppercase text-slate-400 py-1"
+            className="text-[11px] font-bold uppercase text-slate-400 py-1"
           >
             {day}
           </span>

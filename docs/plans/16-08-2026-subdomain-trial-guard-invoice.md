@@ -2,13 +2,13 @@
 
 Rencana kerja bertahap (*Incremental Implementation & Verification Plan*) untuk **Ilham (Fullstack Lead)** pada **Sprint v2.0.0 Commercial SaaS Platform**. 
 
-Dokumen ini disusun agar setiap task dapat dikerjakan satu per satu secara modular, langsung diverifikasi melalui **`bun test`** dan **Pengujian Manual Terpandu**, serta 100% patuh terhadap standar koding tim ZII dan spesifikasi **OpenAPI Scalar UI (`http://localhost:4000/docs`)**.
+Dokumen ini disusun agar setiap task dapat dikerjakan satu per satu secara modular, langsung diverifikasi melalui **`bun test`** dan **Pengujian Manual Terpandu**, serta 100% patuh terhadap standar koding tim OnePay dan spesifikasi **OpenAPI Scalar UI (`http://localhost:4000/docs`)**.
 
 ---
 
 ## 📋 1. Ringkasan Fitur & Penyelarasan API Backend
 
-ZII POS v2.0.0 mentransformasi sistem menjadi **Platform Multi-Tenant SaaS Komersial**. Seluruh endpoint backend yang diperlukan telah aktif dan terverifikasi di backend Express (`http://localhost:4000/docs`):
+Cantum OnePay v2.0.0 mentransformasi sistem menjadi **Platform Multi-Tenant SaaS Komersial**. Seluruh endpoint backend yang diperlukan telah aktif dan terverifikasi di backend Express (`http://localhost:4000/docs`):
 
 | Kebutuhan Fitur Ilham | Endpoint OpenAPI Resmi (`/docs`) | Method | Kontrak Data Model |
 |:---|:---|:---:|:---|
@@ -36,11 +36,11 @@ sequenceDiagram
     participant InvoiceService as Internal PDF & Email Notifier
 
     %% 1. Subdomain Request Routing (Task 1)
-    Merchant->>Edge: Request ke "distro.ziipos.com/pos"
+    Merchant->>Edge: Request ke "distro.onepay.test/pos"
     Edge->>Edge: Ekstrak Subdomain ("distro") & Set Header "x-tenant-subdomain"
 
     %% 2. Expiry Guard Check (Task 2 & 3)
-    alt Belum Login (Cookie zii_auth_token Kosong)
+    alt Belum Login (Cookie op_auth_token Kosong)
         Edge-->>Merchant: Redirect 307 ke /login
     else Status Tenant "expired" atau "suspended"
         Edge-->>Merchant: Redirect 307 ke /settings/billing?alert=license_expired
@@ -64,7 +64,7 @@ sequenceDiagram
 ### 🌐 TAHAP 1: Subdomain Rewrite Middleware
 
 #### A. Deskripsi & Ruang Lingkup
-Membaca hostname request yang masuk di Next.js Edge Middleware (contoh: `distro.ziipos.com` atau `distro.localhost:3000`), mengekstrak nama subdomain, dan menginjeksi header `x-tenant-subdomain` ke downstream request.
+Membaca hostname request yang masuk di Next.js Edge Middleware (contoh: `distro.onepay.test` atau `distro.localhost:3000`), mengekstrak nama subdomain, dan menginjeksi header `x-tenant-subdomain` ke downstream request.
 
 #### B. Berkas yang Dibuat / Dimodifikasi
 * **`apps/web/src/lib/subdomain.ts`** `[NEW]`: Utility helper parsing hostname.
@@ -72,8 +72,8 @@ Membaca hostname request yang masuk di Next.js Edge Middleware (contoh: `distro.
 
 #### C. Langkah Implementasi Kode
 1. Buat fungsi helper di `apps/web/src/lib/subdomain.ts`:
-   - Mengabaikan domain utama (`ziipos.com`, `localhost:3000`, `app.ziipos.com`, `www.ziipos.com`).
-   - Mengambil prefix subdomain jika ada (`distro.ziipos.com` ➡️ `"distro"`).
+   - Mengabaikan domain utama (`onepay.test`, `localhost:3000`, `app.onepay.test`, `www.onepay.test`).
+   - Mengambil prefix subdomain jika ada (`distro.onepay.test` ➡️ `"distro"`).
 2. Perbarui `apps/web/src/middleware.ts` untuk membaca header `host` dan menyuntikkan `x-tenant-subdomain` ke `NextResponse.next({ request: { headers } })`.
 
 #### D. Prosedur Verifikasi & Pengujian Tahap 1
@@ -92,19 +92,19 @@ Membaca hostname request yang masuk di Next.js Edge Middleware (contoh: `distro.
 ### 🔐 TAHAP 2: Subdomain Auth Context & JWT Cookie Isolation
 
 #### A. Deskripsi & Ruang Lingkup
-Menyesuaikan penyimpanan sesi JWT di browser agar mendukung multi-subdomain scoping (`.ziipos.com` di production dan host-only di localhost) serta menyimpan status lisensi tenant (`zii_tenant_status`) ke dalam cookie saat login/register.
+Menyesuaikan penyimpanan sesi JWT di browser agar mendukung multi-subdomain scoping (`.onepay.test` di production dan host-only di localhost) serta menyimpan status lisensi tenant (`op_tenant_status`) ke dalam cookie saat login/register.
 
 #### B. Berkas yang Dibuat / Dimodifikasi
 * **`apps/web/src/lib/cookies.ts`** `[MODIFY]`: Tambahkan parameter opsional `domain` pada `setCookie` dan `deleteCookie`.
-* **`apps/web/src/features/auth/context/AuthContext.tsx`** `[MODIFY]`: Sinkronisasi `zii_tenant_status` (`trial` | `active` | `expired` | `suspended`) dan `zii_tenant_subdomain`.
+* **`apps/web/src/features/auth/context/AuthContext.tsx`** `[MODIFY]`: Sinkronisasi `op_tenant_status` (`trial` | `active` | `expired` | `suspended`) dan `op_tenant_subdomain`.
 
 #### C. Langkah Implementasi Kode
 1. Perbarui `setCookie(name, value, days, domain)` di `apps/web/src/lib/cookies.ts`.
 2. Di `AuthContext.tsx`:
    - Saat fungsi `login()` atau `register()` berhasil menerima response dari backend `POST /api/v1/auth/login`, simpan cookie:
-     - `zii_auth_token`: token JWT
-     - `zii_tenant_id`: id tenant
-     - `zii_tenant_status`: status lisensi tenant (`loggedTenant.status || "trial"`)
+     - `op_auth_token`: token JWT
+     - `op_tenant_id`: id tenant
+     - `op_tenant_status`: status lisensi tenant (`loggedTenant.status || "trial"`)
    - Saat `logout()`, hapus seluruh cookie sesi tersebut.
 
 #### D. Prosedur Verifikasi & Pengujian Tahap 2
@@ -114,9 +114,9 @@ Menyesuaikan penyimpanan sesi JWT di browser agar mendukung multi-subdomain scop
    ```
 2. **Manual Testing Guide:**
    - Buka `http://distro.localhost:3000/login`.
-   - Login dengan kredensial: `zaqi@zii.id` / `password123`.
+   - Login dengan kredensial: `zaqi@onepay.test` / `password123`.
    - Buka DevTools (F12) ➡️ Tab **Application** ➡️ **Cookies**.
-   - Pastikan terdapat 3 cookie aktif: `zii_auth_token`, `zii_tenant_id`, dan `zii_tenant_status`.
+   - Pastikan terdapat 3 cookie aktif: `op_auth_token`, `op_tenant_id`, dan `op_tenant_status`.
    - Klik Logout ➡️ Pastikan ketiga cookie terhapus bersih dan user kembali ke `/login`.
 
 ---
@@ -127,11 +127,11 @@ Menyesuaikan penyimpanan sesi JWT di browser agar mendukung multi-subdomain scop
 Memproteksi rute operasional kasir (`/pos`, `/products`, `/transactions`) di level middleware. Jika toko berstatus `"expired"` atau `"suspended"`, akses kasir langsung diblokir dan di-redirect ke `/settings/billing`.
 
 #### B. Berkas yang Dibuat / Dimodifikasi
-* **`apps/web/src/middleware.ts`** `[MODIFY]`: Menambahkan pengecekan `zii_tenant_status` sebelum mengizinkan rute kasir.
+* **`apps/web/src/middleware.ts`** `[MODIFY]`: Menambahkan pengecekan `op_tenant_status` sebelum mengizinkan rute kasir.
 
 #### C. Langkah Implementasi Kode
 1. Di `apps/web/src/middleware.ts`:
-   - Ambil nilai cookie `zii_tenant_status`.
+   - Ambil nilai cookie `op_tenant_status`.
    - Definisikan rute yang dilindungi lisensi:
      ```typescript
      const isOperationalRoute = pathname.startsWith("/pos") || 
@@ -149,10 +149,10 @@ Memproteksi rute operasional kasir (`/pos`, `/products`, `/transactions`) di lev
    ```
 2. **Manual Testing Guide:**
    - **Uji Kasus Lisensi Aktif**:
-     - Pastikan cookie `zii_tenant_status` bernilai `"trial"` atau `"active"`.
+     - Pastikan cookie `op_tenant_status` bernilai `"trial"` atau `"active"`.
      - Akses `http://localhost:3000/pos` ➡️ Berhasil masuk ke layar kasir.
    - **Uji Kasus Lisensi Habis (Expired)**:
-     - Di DevTools ➡️ Application ➡️ Cookies, ubah nilai `zii_tenant_status` menjadi `"expired"`.
+     - Di DevTools ➡️ Application ➡️ Cookies, ubah nilai `op_tenant_status` menjadi `"expired"`.
      - Coba buka `http://localhost:3000/pos` atau `http://localhost:3000/products`.
      - **Hasil**: Browser otomatis terlempar ke `http://localhost:3000/settings/billing?alert=license_expired`.
      - Buka `http://localhost:3000/settings/billing` ➡️ Halaman billing tetap terbuka agar merchant bisa checkout langganan.
@@ -173,7 +173,7 @@ Membuat engine perender invoice PDF/HTML resmi dan service dispatcher email konf
 #### C. Langkah Implementasi Kode
 1. Buat `invoice.generator.ts`:
    - Format nomor invoice: `INV-{YYYYMMDD}-{KODE_PAKET}-{4_DIGIT_RANDOM}`.
-   - Layout faktur White-Label ZII POS dengan header nama merchant, rincian biaya paket, tanggal bayar, dan cap `LUNAS / PAID`.
+   - Layout faktur White-Label Cantum OnePay dengan header nama merchant, rincian biaya paket, tanggal bayar, dan cap `LUNAS / PAID`.
 2. Buat `email.service.ts`:
    - Fungsi `sendSubscriptionInvoiceEmail(...)` yang mencatat detail pengiriman di console development dan siap dihubungkan ke SMTP/Resend di production.
 3. Di `subscription.service.ts` pada method `handlePaymentWebhook`:
@@ -204,7 +204,7 @@ Membuat engine perender invoice PDF/HTML resmi dan service dispatcher email konf
 
 ---
 
-## 🚀 4. Checklist Pre-Push Final Tim ZII
+## 🚀 4. Checklist Pre-Push Final Tim OnePay
 
 Setelah Tahap 1 s/d Tahap 4 selesai dan terverifikasi:
 

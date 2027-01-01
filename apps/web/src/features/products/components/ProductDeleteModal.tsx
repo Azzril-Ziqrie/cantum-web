@@ -1,6 +1,6 @@
 "use client";
 
-import type { Product } from "@zii/types";
+import type { Product } from "@onepay/types";
 import { Loader2, Trash2 } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import {

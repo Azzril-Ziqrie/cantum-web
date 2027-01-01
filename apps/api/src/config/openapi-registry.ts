@@ -86,12 +86,12 @@ export function getOpenApiDocumentation() {
   return generator.generateDocument({
     openapi: "3.0.0",
     info: {
-      title: "ZII POS Express REST API",
+      title: "Cantum OnePay Express REST API",
       version: "1.0.0-mvp",
       description:
-        "Dokumentasi Resmi ZII POS REST API (Multi-Tenant, Filter, Pagination, & White-Label). Setiap status code (200, 201, 400, 401, 403, 404, 500) memiliki skema JSON response lengkap.",
+        "Dokumentasi Resmi Cantum OnePay REST API (Multi-Tenant, Filter, Pagination, & White-Label). Setiap status code (200, 201, 400, 401, 403, 404, 500) memiliki skema JSON response lengkap.",
       contact: {
-        name: "ZII Engineering Team",
+        name: "OnePay Engineering Team",
       },
     },
     servers: [

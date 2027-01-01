@@ -1,5 +1,5 @@
 {
-  "name": "@zii/types",
+  "name": "@onepay/types",
   "version": "1.1.0",
   "private": true,
   "main": "./src/index.ts",

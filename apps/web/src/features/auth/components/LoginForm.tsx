@@ -14,8 +14,8 @@ export function LoginForm() {
     useLoginForm();
   const { tenant, subdomain } = useSubdomainTenant();
 
-  const logoSrc = tenant?.logoUrl || "/logo-zii-pos.png";
-  const title = tenant?.name || "Masuk ke ZII POS";
+  const logoSrc = tenant?.logoUrl || "/logo.png";
+  const title = tenant?.name || "Masuk ke Cantum OnePay";
   const subtitle = tenant
     ? `Masuk ke akun Kasir / Owner ${tenant.name}`
     : "Masukkan email dan password akun Kasir/Owner Anda";
@@ -28,7 +28,7 @@ export function LoginForm() {
           alt={title}
           className="h-28 w-auto object-contain"
           onError={(e) => {
-            (e.target as HTMLImageElement).src = "/logo-zii-pos.png";
+            (e.target as HTMLImageElement).src = "/logo.png";
           }}
         />
         <div className="space-y-1">
@@ -41,7 +41,7 @@ export function LoginForm() {
             <div className="flex justify-center">
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 border border-emerald-200">
                 <Store className="h-3 w-3" />
-                {subdomain}.ziipos.id
+                {subdomain}.onepay.test
               </span>
             </div>
           )}
@@ -70,10 +70,11 @@ export function LoginForm() {
                   type="email"
                   placeholder="nama@email.com"
                   {...register("email")}
-                  className={`bg-slate-50 pl-10 pr-3.5 ${errors.email
+                  className={`bg-slate-50 pl-10 pr-3.5 ${
+                    errors.email
                       ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
                       : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
-                    }`}
+                  }`}
                   disabled={isSubmitting}
                 />
               </div>
@@ -91,10 +92,11 @@ export function LoginForm() {
                   type="password"
                   placeholder="••••••••"
                   {...register("password")}
-                  className={`bg-slate-50 pl-10 pr-3.5 ${errors.password
+                  className={`bg-slate-50 pl-10 pr-3.5 ${
+                    errors.password
                       ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
                       : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
-                    }`}
+                  }`}
                   disabled={isSubmitting}
                 />
               </div>

@@ -1,7 +1,7 @@
 import { describe, expect, it, mock } from "bun:test";
 import { RoleService } from "@/modules/role/role.service";
 
-mock.module("@zii/db", () => ({
+mock.module("@onepay/db", () => ({
   db: {
     role: {
       findMany: async () => [

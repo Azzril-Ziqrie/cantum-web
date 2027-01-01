@@ -3,8 +3,8 @@ import path from "node:path";
 import zlib from "node:zlib";
 
 /**
- * Invoice PDF Generator Service for ZII POS SaaS Subscription Billing.
- * Features a warm soft-beige background (#FAF7F2), emerald accents, 3D Zii logo,
+ * Invoice PDF Generator Service for Cantum OnePay SaaS Subscription Billing.
+ * Features a warm soft-beige background (#FAF7F2), emerald accents, 3D OnePay logo,
  * clean typography, and a 3-column bottom layout for payment info, terms, and support.
  */
 
@@ -42,7 +42,7 @@ export class InvoicePdfService {
     }
 
     try {
-      const logoPath = path.resolve(__dirname, "../../assets/logo-zii-pos.png");
+      const logoPath = path.resolve(__dirname, "../../assets/logo.svg");
       if (!fs.existsSync(logoPath)) {
         return null;
       }
@@ -201,7 +201,7 @@ export class InvoicePdfService {
         "BT",
         "/F2 13 Tf",
         "55 762 Td",
-        "(ZII) Tj",
+        "(OnePay) Tj",
         "ET",
       );
     }
@@ -212,7 +212,7 @@ export class InvoicePdfService {
       "BT",
       "/F2 10 Tf",
       "48 726 Td",
-      "(ZII POS TECHNOLOGIES) Tj",
+      "(Cantum OnePay TECHNOLOGIES) Tj",
       "ET",
 
       "0.48 0.5 0.55 rg",
@@ -258,9 +258,9 @@ export class InvoicePdfService {
       "375 710 Td",
       `(${InvoicePdfService.escapePdf(`Toko: ${data.tenantName}`)}) Tj`,
       "0 -11 Td",
-      `(${InvoicePdfService.escapePdf(`Subdomain: ${data.tenantSubdomain || "-"}.ziipos.com`)}) Tj`,
+      `(${InvoicePdfService.escapePdf(`Subdomain: ${data.tenantSubdomain || "-"}.onepay.test`)}) Tj`,
       "0 -11 Td",
-      `(${InvoicePdfService.escapePdf(`Email: ${data.customerEmail || "owner@zii.id"}`)}) Tj`,
+      `(${InvoicePdfService.escapePdf(`Email: ${data.customerEmail || "owner@onepay.test"}`)}) Tj`,
       "ET",
 
       // ==========================================
@@ -358,7 +358,7 @@ export class InvoicePdfService {
       "BT",
       "/F1 7 Tf",
       "76 495 Td",
-      `(${InvoicePdfService.escapePdf(`Akses eksklusif ${data.tenantSubdomain || "-"}.ziipos.com & isolasi database`)}) Tj`,
+      `(${InvoicePdfService.escapePdf(`Akses eksklusif ${data.tenantSubdomain || "-"}.onepay.test & isolasi database`)}) Tj`,
       "ET",
 
       "0.1 0.12 0.15 rg",
@@ -518,11 +518,11 @@ export class InvoicePdfService {
       "BT",
       "/F1 7.5 Tf",
       "390 312 Td",
-      "(Email: billing@ziipos.com) Tj",
+      "(Email: billing@onepay.test) Tj",
       "0 -11 Td",
       "(WhatsApp Support: 24/7) Tj",
       "0 -11 Td",
-      "(Portal: ziipos.com/help) Tj",
+      "(Portal: onepay.test/help) Tj",
       "0 -11 Td",
       "(Solusi Kasir Ritel & Jasa) Tj",
       "ET",
@@ -538,7 +538,7 @@ export class InvoicePdfService {
       "BT",
       "/F1 7.5 Tf",
       "120 230 Td",
-      "(ZII POS Cloud Infrastructure • Menara Astra Lt. 28, Jakarta • support@ziipos.com • www.ziipos.com) Tj",
+      "(Cantum OnePay Cloud Infrastructure • Menara Astra Lt. 28, Jakarta • support@onepay.test • www.onepay.test) Tj",
       "ET",
     );
 

@@ -17,7 +17,7 @@ import { Button } from "../../../components/ui/button";
 
 export function LandingHero() {
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-linear-to-b from-emerald-50/40 via-slate-50/60 to-white">
+    <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-gradient-to-b from-emerald-50/40 via-slate-50/60 to-white">
       {/* Background Decorative Glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-emerald-300/20 blur-[120px] rounded-full pointer-events-none" />
 
@@ -34,17 +34,17 @@ export function LandingHero() {
 
           {/* Main Headline */}
           <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-[1.15]">
-            Kelola Kasir Jadi Cepat,{" "}
-            <span className="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+            Kasir Resto Jadi Cepat,{" "}
+            <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
               Laporan Rapi
             </span>
-            , dan Toko Bebas Bocor Uang
+            , dan Setiap Shift Tercatat
           </h1>
 
           {/* Subtitle */}
           <p className="text-base sm:text-xl text-slate-600 max-w-2xl leading-relaxed font-normal">
             Aplikasi kasir online yang bikin transaksi belanja kilat, cetak nota
-            mudah, kirim struk ke WhatsApp pembeli, dan pantau penjualan toko
+            mudah, kirim struk ke WhatsApp pembeli, dan pantau penjualan resto
             dari mana saja lewat HP atau laptop.
           </p>
 
@@ -79,11 +79,11 @@ export function LandingHero() {
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>Uang & Data Toko 100% Aman</span>
+              <span>Klerek Tiap Ganti Shift</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>Bantuan WhatsApp 24 Jam</span>
+              <span>Nota via WhatsApp</span>
             </div>
           </div>
         </div>
@@ -97,12 +97,12 @@ export function LandingHero() {
                 <span className="h-3 w-3 rounded-full bg-amber-400" />
                 <span className="h-3 w-3 rounded-full bg-emerald-400" />
                 <span className="ml-2 font-mono text-xs text-slate-500 font-bold bg-white px-3 py-1 rounded-lg border border-slate-200">
-                  ziidistro.ziipos.com/pos
+                  kopisenja.onepay.test/pos
                 </span>
               </div>
               <Badge
                 variant="emerald"
-                className="text-[10px] font-extrabold uppercase"
+                className="text-[11px] font-extrabold uppercase"
               >
                 Kasir POS Aktif • Lisensi Pro
               </Badge>

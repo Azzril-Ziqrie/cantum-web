@@ -74,7 +74,9 @@ export function TenantSettingsForm() {
                 ) : (
                   <div className="h-16 w-16 shrink-0 rounded-xl border border-dashed border-slate-300 bg-white flex flex-col items-center justify-center text-slate-400">
                     <ImageIcon className="h-6 w-6" />
-                    <span className="text-[9px] font-bold mt-0.5">No Logo</span>
+                    <span className="text-[11px] font-bold mt-0.5">
+                      No Logo
+                    </span>
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
@@ -99,7 +101,7 @@ export function TenantSettingsForm() {
             </FormLabel>
             <Input
               id="storeName"
-              placeholder="Contoh: ZII Distro & Laundry Studio"
+              placeholder="Contoh: Kopi Senja"
               {...register("storeName")}
             />
             <FormError message={errors.storeName?.message} />
@@ -125,6 +127,29 @@ export function TenantSettingsForm() {
             <FormError message={errors.address?.message} />
           </FormGroup>
 
+          <div className="grid grid-cols-2 gap-3">
+            <FormGroup>
+              <FormLabel htmlFor="taxPercent">Pajak restoran (%)</FormLabel>
+              <Input
+                id="taxPercent"
+                type="number"
+                step="0.1"
+                {...register("taxPercent", { valueAsNumber: true })}
+              />
+              <FormError message={errors.taxPercent?.message} />
+            </FormGroup>
+            <FormGroup>
+              <FormLabel htmlFor="servicePercent">Service charge (%)</FormLabel>
+              <Input
+                id="servicePercent"
+                type="number"
+                step="0.1"
+                {...register("servicePercent", { valueAsNumber: true })}
+              />
+              <FormError message={errors.servicePercent?.message} />
+            </FormGroup>
+          </div>
+
           <FormGroup>
             <FormLabel htmlFor="receiptFooter">
               Pesan Footer Struk Belanja
@@ -132,7 +157,7 @@ export function TenantSettingsForm() {
             <Textarea
               id="receiptFooter"
               rows={3}
-              placeholder="Terima kasih telah berbelanja di ZII Store! Simpan nota ini sebagai bukti garansi."
+              placeholder="Terima kasih telah berbelanja di OnePay Store! Simpan nota ini sebagai bukti garansi."
               {...register("receiptFooter")}
             />
             <FormError message={errors.receiptFooter?.message} />

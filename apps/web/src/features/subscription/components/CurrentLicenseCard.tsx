@@ -142,7 +142,7 @@ export function CurrentLicenseCard({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white font-black text-xs shadow-xs">
-                ZII
+                OnePay
               </span>
               <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                 Status Berlangganan Toko

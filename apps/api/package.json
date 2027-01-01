@@ -1,5 +1,5 @@
 {
-  "name": "@zii/api",
+  "name": "@onepay/api",
   "version": "1.1.0",
   "private": true,
   "main": "src/index.ts",
@@ -11,8 +11,8 @@
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^7.3.2",
     "@scalar/express-api-reference": "latest",
-    "@zii/db": "workspace:*",
-    "@zii/types": "workspace:*",
+    "@onepay/db": "workspace:*",
+    "@onepay/types": "workspace:*",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",

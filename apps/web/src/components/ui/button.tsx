@@ -24,7 +24,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : "button";
 
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:pointer-events-none disabled:opacity-50 active:scale-98 rounded-xl cursor-pointer";
+      "inline-flex items-center justify-center font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:pointer-events-none disabled:opacity-50 active:scale-95 rounded-full cursor-pointer";
 
     const variants = {
       primary:
@@ -38,10 +38,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const sizes = {
-      sm: "h-8 px-3 text-xs gap-1.5",
-      md: "h-10 px-4 text-sm gap-2",
-      lg: "h-12 px-6 text-base gap-2.5",
-      icon: "h-8 w-8 p-0 shrink-0",
+      sm: "h-10 px-4 text-xs gap-1.5",
+      md: "h-11 px-5 text-sm gap-2",
+      lg: "h-[52px] px-7 text-base gap-2.5",
+      icon: "h-11 w-11 p-0 shrink-0",
     };
 
     return (

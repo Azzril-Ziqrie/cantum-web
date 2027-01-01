@@ -48,6 +48,20 @@ export class TenantController {
     try {
       const tenantId = req.tenantId || "tenant-default";
       const { name, logoUrl, phone, address, receiptFooter } = req.body;
+      const { taxPercent, servicePercent } = req.body;
+      for (const value of [taxPercent, servicePercent]) {
+        if (
+          value !== undefined &&
+          !(Number(value) >= 0 && Number(value) <= 30)
+        ) {
+          return ApiResponse.error(
+            res,
+            "Pajak dan service harus antara 0 sampai 30 persen.",
+            null,
+            400,
+          );
+        }
+      }
 
       const updated = await TenantService.updateTenantProfile(tenantId, {
         name,
@@ -55,6 +69,8 @@ export class TenantController {
         phone,
         address,
         receiptFooter,
+        taxPercent,
+        servicePercent,
       });
 
       return ApiResponse.success(

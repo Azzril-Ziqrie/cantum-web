@@ -1,4 +1,4 @@
-import type { Product } from "@zii/types";
+import type { Product } from "@onepay/types";
 import { fetchApi } from "../../../lib/api-client";
 
 export interface CreateProductPayload {
@@ -6,6 +6,8 @@ export interface CreateProductPayload {
   price: number;
   stock: number;
   isService?: boolean;
+  category?: string;
+  options?: { name: string; price: number }[];
 }
 
 export interface UpdateProductPayload {
@@ -13,6 +15,8 @@ export interface UpdateProductPayload {
   price?: number;
   stock?: number;
   isService?: boolean;
+  category?: string;
+  options?: { name: string; price: number }[];
 }
 
 export class ProductApiService {

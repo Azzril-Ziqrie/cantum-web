@@ -8,14 +8,14 @@ import { z } from "zod";
 export const AuthUserSchema = z.object({
   id: z.string().openapi({ example: "u123-uuid" }),
   name: z.string().openapi({ example: "Pemilik Toko" }),
-  email: z.string().email().openapi({ example: "owner@zii.id" }),
+  email: z.string().email().openapi({ example: "owner@onepay.test" }),
   role: z.string().openapi({ example: "owner" }),
 });
 
 export const AuthTenantSchema = z.object({
   id: z.string().openapi({ example: "t123-uuid" }),
-  name: z.string().openapi({ example: "ZII Distro & Laundry Studio" }),
-  subdomain: z.string().nullable().openapi({ example: "ziidistro" }),
+  name: z.string().openapi({ example: "OnePay Distro & Laundry Studio" }),
+  subdomain: z.string().nullable().openapi({ example: "kopisenja" }),
   phone: z.string().nullable().openapi({ example: "081299887766" }),
   address: z
     .string()
@@ -39,11 +39,13 @@ export const CheckSubdomainResponseSchema = z.object({
 
 export const RegisterTenantBodySchema = z
   .object({
-    tenantName: z.string().openapi({ example: "ZII Distro & Laundry Studio" }),
-    subdomain: z.string().optional().openapi({ example: "ziidistro" }),
+    tenantName: z
+      .string()
+      .openapi({ example: "OnePay Distro & Laundry Studio" }),
+    subdomain: z.string().optional().openapi({ example: "kopisenja" }),
     planId: z.string().optional().openapi({ example: "plan-pro-id" }),
     ownerName: z.string().openapi({ example: "Pemilik Toko" }),
-    email: z.string().email().openapi({ example: "owner@zii.id" }),
+    email: z.string().email().openapi({ example: "owner@onepay.test" }),
     password: z.string().min(6).openapi({ example: "password123" }),
     phone: z.string().optional().openapi({ example: "081299887766" }),
     address: z
@@ -55,7 +57,7 @@ export const RegisterTenantBodySchema = z
 
 export const LoginBodySchema = z
   .object({
-    email: z.string().email().openapi({ example: "owner@zii.id" }),
+    email: z.string().email().openapi({ example: "owner@onepay.test" }),
     password: z.string().openapi({ example: "password123" }),
   })
   .openapi("LoginInput");
@@ -119,7 +121,7 @@ registry.registerPath({
         "application/json": {
           schema: createSuccessResponseSchema(
             AuthResponseSchema,
-            "Pendaftaran Merchant ZII POS berhasil!",
+            "Pendaftaran Merchant Cantum OnePay berhasil!",
           ),
         },
       },

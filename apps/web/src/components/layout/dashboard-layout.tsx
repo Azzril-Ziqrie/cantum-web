@@ -70,11 +70,11 @@ export function DashboardLayout({
             </button>
             <div className="min-w-0">
               <h1 className="text-sm sm:text-base font-extrabold text-slate-900 leading-none truncate">
-                {tenant?.name || "ZII POS Store"}
+                {tenant?.name || "Cantum OnePay Store"}
               </h1>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-1 truncate">
+              <p className="text-[11px] sm:text-[11px] text-slate-400 mt-1 truncate">
                 {tenant?.subdomain
-                  ? `${tenant.subdomain}.ziipos.id`
+                  ? `${tenant.subdomain}.onepay.test`
                   : "Point of Sale White-Label CMS"}
               </p>
             </div>

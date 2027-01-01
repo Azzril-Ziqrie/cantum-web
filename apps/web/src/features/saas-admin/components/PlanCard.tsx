@@ -56,12 +56,12 @@ export function PlanCard({ plan, onEdit, onDelete }: PlanCardProps) {
           <div className="flex items-center gap-2">
             <Badge
               variant={isEnterprise ? "purple" : isPro ? "emerald" : "blue"}
-              className="text-[10px] uppercase font-extrabold px-2.5 py-0.5"
+              className="text-[11px] uppercase font-extrabold px-2.5 py-0.5"
             >
               {plan.code}
             </Badge>
             {isEnterprise && (
-              <span className="flex items-center gap-1 text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
+              <span className="flex items-center gap-1 text-[11px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
                 <Sparkles className="h-2.5 w-2.5" />
                 <span>Unggulan</span>
               </span>
@@ -70,7 +70,7 @@ export function PlanCard({ plan, onEdit, onDelete }: PlanCardProps) {
 
           <Badge
             variant={plan.isActive ? "emerald" : "slate"}
-            className="text-[10px] font-bold"
+            className="text-[11px] font-bold"
           >
             {plan.isActive ? "AKTIF" : "NONAKTIF"}
           </Badge>

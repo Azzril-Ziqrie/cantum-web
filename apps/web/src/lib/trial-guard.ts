@@ -25,6 +25,7 @@ export function evaluateTrialGuard(
 ): TrialGuardResult {
   const isProtectedRoute =
     pathname.startsWith("/pos") ||
+    pathname.startsWith("/shifts") ||
     pathname.startsWith("/products") ||
     pathname.startsWith("/transactions") ||
     pathname.startsWith("/settings") ||
@@ -32,12 +33,11 @@ export function evaluateTrialGuard(
 
   const isOperationalRoute =
     pathname.startsWith("/pos") ||
+    pathname.startsWith("/shifts") ||
     pathname.startsWith("/products") ||
     pathname.startsWith("/transactions");
 
-  const isAuthRoute =
-    pathname === "/login" ||
-    pathname === "/register";
+  const isAuthRoute = pathname === "/login" || pathname === "/register";
 
   // 1. Unauthenticated users trying to access protected routes
   if (isProtectedRoute && !token) {

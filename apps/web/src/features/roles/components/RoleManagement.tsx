@@ -27,7 +27,7 @@ export function RoleManagement() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <Card className="rounded-2xl border border-slate-200 bg-linear-to-r from-emerald-50/60 via-white to-slate-50 p-6 shadow-xs">
+      <Card className="rounded-2xl border border-slate-200 bg-gradient-to-r from-emerald-50/60 via-white to-slate-50 p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">

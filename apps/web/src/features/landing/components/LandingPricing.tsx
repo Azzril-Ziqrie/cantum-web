@@ -15,7 +15,8 @@ export function LandingPricing() {
     {
       code: "starter",
       name: "Starter Trial",
-      tagline: "Cocok untuk toko baru yang ingin mencoba fitur kasir ZII POS.",
+      tagline:
+        "Cocok untuk toko baru yang ingin mencoba fitur kasir Cantum OnePay.",
       priceMonthly: 0,
       priceYearly: 0,
       isPopular: false,
@@ -23,7 +24,7 @@ export function LandingPricing() {
       notice: "Auto-lock jika tidak diperpanjang",
       features: [
         "Layar Kasir POS Multi-Item",
-        "Katalog Produk & Jasa Terbatas",
+        "Daftar Menu Terbatas",
         "Maksimal 1 Akun Kasir",
         "Cetak Printer Thermal 58mm",
         "Struk WhatsApp Otomatis",
@@ -59,7 +60,7 @@ export function LandingPricing() {
       code: "enterprise",
       name: "Enterprise Chain Store",
       tagline:
-        "Solusi skala besar untuk jaringan cabang dan toko retail beromset tinggi.",
+        "Solusi skala besar untuk jaringan cabang dan resto beromzet tinggi.",
       priceMonthly: 249000,
       priceYearly: 2490000,
       isPopular: false,
@@ -123,7 +124,7 @@ export function LandingPricing() {
               }`}
             >
               <span>Langganan Tahunan</span>
-              <span className="text-[10px] bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full font-black">
+              <span className="text-[11px] bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full font-black">
                 Hemat 2 Bulan
               </span>
             </button>
@@ -160,7 +161,7 @@ export function LandingPricing() {
                       {!plan.isPopular && (
                         <Badge
                           variant="slate"
-                          className="text-[10px] font-bold uppercase"
+                          className="text-[11px] font-bold uppercase"
                         >
                           {plan.badge}
                         </Badge>

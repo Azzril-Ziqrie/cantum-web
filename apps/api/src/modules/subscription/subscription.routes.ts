@@ -9,9 +9,12 @@ export const subscriptionRouter = Router();
 // 🌐 Public Webhook callback from Payment Gateway (Midtrans/Xendit)
 subscriptionRouter.post("/webhook", SubscriptionController.webhook);
 
-// 🌐 Public route to view / download generated PDF invoice
+// 🔒 PDF invoice hanya untuk toko pemiliknya
 subscriptionRouter.get(
   "/invoice/:invoiceId/pdf",
+  tenantMiddleware,
+  authMiddleware,
+  requirePermission("billing:manage"),
   SubscriptionController.downloadInvoicePdf,
 );
 

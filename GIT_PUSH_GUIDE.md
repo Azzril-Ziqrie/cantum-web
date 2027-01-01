@@ -1,6 +1,6 @@
-# ZII POS — Developer Git & Push Guide 🚀
+# Cantum OnePay — Developer Git & Push Guide 🚀
 
-Dokumen ini adalah **Panduan Resmi Git & Push** untuk developer tim ZII (**Zaqi, Isyadi, Ilham**). Ikuti alur kerja ini untuk menjaga repositori tetap bersih, rapi, dan bebas dari *conflict*.
+Dokumen ini adalah **Panduan Resmi Git & Push** untuk developer tim OnePay (**Zaqi, Isyadi, Ilham**). Ikuti alur kerja ini untuk menjaga repositori tetap bersih, rapi, dan bebas dari *conflict*.
 
 ---
 
@@ -11,7 +11,7 @@ Dokumen ini adalah **Panduan Resmi Git & Push** untuk developer tim ZII (**Zaqi,
 - **`feature/<nama-fitur>`** : Cabang pengerjaan fitur baru.
 - **`fix/<nama-bug>`** : Cabang perbaikan bug/error.
 
-### Contoh Penamaan Branch Resmi Tim ZII:
+### Contoh Penamaan Branch Resmi Tim OnePay:
 * `feature/receipt-wa-print` (Tugas Zaqi — Thermal Print Driver & WA Receipt Integration)
 * `feature/pos-cart-ui` (Tugas Isyadi — Core POS Kasir UI & Products Catalog)
 * `feature/auth-fullstack` (Tugas Ilham — Auth API, Halaman Login UI & JWT Context)
@@ -73,7 +73,7 @@ git push origin feature/nama-fitur-kamu
 ```
 
 ### Buat Pull Request (PR) di GitHub:
-1. Buka repositori GitHub **`zii-pos`**.
+1. Buka repositori GitHub **`onepay-pos`**.
 2. Klik tombol **"Compare & Pull Request"**.
 3. Atur target merge: `base: main` ⬅️ `compare: feature/nama-fitur-kamu`.
 4. Isi judul & deskripsi singkat mengenai apa saja yang kamu buat/ubah.

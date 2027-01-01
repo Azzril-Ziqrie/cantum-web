@@ -49,7 +49,7 @@ export default function SaaSAdminPage() {
                   </h1>
                   <Badge
                     variant="purple"
-                    className="text-[10px] font-black uppercase px-2 py-0.5"
+                    className="text-[11px] font-black uppercase px-2 py-0.5"
                   >
                     SUPER ADMIN
                   </Badge>

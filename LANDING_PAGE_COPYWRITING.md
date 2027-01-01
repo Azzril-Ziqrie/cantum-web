@@ -1,6 +1,6 @@
-# 📝 ZII POS — Panduan Copywriting Landing Page (Customer & Benefit-Oriented)
+# 📝 Cantum OnePay — Panduan Copywriting Landing Page (Customer & Benefit-Oriented)
 
-> 💡 **Prinsip Utama Copywriting ZII POS:**  
+> 💡 **Prinsip Utama Copywriting Cantum OnePay:**  
 > *"Pemilik toko tidak membeli kecanggihan kode atau istilah teknis — mereka membeli kemudahan, kecepatan melayani pelanggan, keamanan uang kasir, dan ketenangan pikiran."*
 
 ---
@@ -22,7 +22,7 @@
 ## 🚀 2. Bagian Utama (Hero Section)
 
 ### 🏷️ Badge Kecil di Atas Judul:
-- ❌ *ZII POS v2.0 Commercial SaaS Ready*
+- ❌ *Cantum OnePay v2.0 Commercial SaaS Ready*
 - ✅ **✨ Aplikasi Kasir Toko Paling Praktis • Coba Gratis 14 Hari Tanpa Biaya**
 
 ### 📢 Judul Utama (Headline):
@@ -45,13 +45,13 @@
 
 ---
 
-## ⚡ 3. Masalah Nyata Pemilik Toko vs Solusi ZII POS
+## ⚡ 3. Masalah Nyata Pemilik Toko vs Solusi Cantum OnePay
 
 ### 🏷️ Judul Section:
-- **Badge:** `KENAPA HARUS ZII POS?`
+- **Badge:** `KENAPA HARUS Cantum OnePay?`
 - **Judul:** **Ubah Toko yang Pusing dan Berantakan Menjadi Rapi & Menguntungkan**
 
-| ❌ Dulu (Bikin Pusing & Rugi) | ✅ Sekarang Pakai ZII POS (Santai & Nyaman) |
+| ❌ Dulu (Bikin Pusing & Rugi) | ✅ Sekarang Pakai Cantum OnePay (Santai & Nyaman) |
 |:---|:---|
 | Antrean kasir panjang karena hitung kembalian manual dan nota tulis tangan. | **Transaksi kilat dalam hitungan detik**, kembalian terhitung otomatis tanpa salah. |
 | Khawatir staf kasir manipulasi diskon atau hapus transaksi diam-diam. | **Hak akses staf terkunci rapi**, pemilik toko tahu setiap rupiah yang masuk. |
@@ -78,7 +78,7 @@
 
 ### 3. 🌐 Alamat Web Toko Eksklusif
 - **Judul:** **Punya Website Kasir Sendiri atas Nama Toko Anda**
-- **Deskripsi:** Toko terlihat profesional dan terpercaya dengan alamat khusus (contoh: `tokoberkah.ziipos.com`), bisa diakses staf dari mana saja.
+- **Deskripsi:** Toko terlihat profesional dan terpercaya dengan alamat khusus (contoh: `tokoberkah.onepay.test`), bisa diakses staf dari mana saja.
 
 ### 4. 🖨️ Cetak Struk Tanpa Ribet
 - **Judul:** **Cetak Nota Kasir Pakai Printer Bluetooth Apa Saja**
@@ -105,7 +105,7 @@
 
 ### 🥉 Paket 1: Starter (Gratis Coba)
 - **Harga:** **Rp 0** *(Gratis 14 Hari)*
-- **Cocok Untuk:** Toko baru yang ingin mencoba langsung kemudahan ZII POS.
+- **Cocok Untuk:** Toko baru yang ingin mencoba langsung kemudahan Cantum OnePay.
 - **Keuntungan:**
   - ✅ Layar Kasir Lengkap
   - ✅ Input Semua Produk & Jasa
@@ -152,10 +152,10 @@
 > **A:** **Sama sekali tidak!** Semua data barang, harga, dan riwayat penjualan Anda tetap tersimpan dengan sangat aman. Anda hanya perlu memilih paket langganan untuk membuka kembali kasir toko.
 
 #### Q3: Apakah saya harus beli komputer kasir khusus yang mahal?
-> **A:** **Tidak perlu!** ZII POS bisa dibuka langsung dari HP Android, iPhone, Tablet iPad, maupun Laptop yang sudah Anda miliki saat ini. Cukup buka browser dan Anda siap jualan.
+> **A:** **Tidak perlu!** Cantum OnePay bisa dibuka langsung dari HP Android, iPhone, Tablet iPad, maupun Laptop yang sudah Anda miliki saat ini. Cukup buka browser dan Anda siap jualan.
 
 #### Q4: Bagaimana kalau staf kasir saya gaptek (susah pakai aplikasi)?
-> **A:** Tampilan ZII POS dirancang sangat sederhana dan bersih seperti menu belanja online biasa. Karyawan baru biasanya hanya butuh waktu **5 menit** untuk langsung lancar melayani pembeli.
+> **A:** Tampilan Cantum OnePay dirancang sangat sederhana dan bersih seperti menu belanja online biasa. Karyawan baru biasanya hanya butuh waktu **5 menit** untuk langsung lancar melayani pembeli.
 
 #### Q5: Apakah bisa cetak struk tanpa internet?
 > **A:** Untuk koneksi printer Bluetooth dan USB, cetak struk dilakukan langsung dari perangkat Anda ke printer, sangat cepat dan andal.

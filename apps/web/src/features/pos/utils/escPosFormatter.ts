@@ -12,6 +12,9 @@ export interface ReceiptData {
   }[];
   totalAmount: number;
   paymentMethod: string;
+  orderLabel?: string;
+  rows?: [string, number][];
+  cash?: [string, number][];
 }
 
 /**
@@ -39,7 +42,14 @@ export function formatEscPosReceipt(data: ReceiptData): Uint8Array {
   bytes.push(0x1b, 0x45, 0x00);
   pushText(`${data.merchant.address}\n`);
   pushText(`Telp: ${data.merchant.phone}\n`);
+  if (data.orderLabel) pushText(`${data.orderLabel}\n`);
   pushText("--------------------------------\n");
+
+  const pushRow = ([label, amount]: [string, number]) => {
+    const value = `Rp ${amount.toLocaleString("id-ID")}`;
+    const pad = Math.max(1, 32 - label.length - value.length);
+    pushText(`${label}${" ".repeat(pad)}${value}\n`);
+  };
 
   // 3. Left Align (ESC a 0) for Cart Items
   bytes.push(0x1b, 0x61, 0x00);
@@ -67,6 +77,8 @@ export function formatEscPosReceipt(data: ReceiptData): Uint8Array {
   // Divider
   pushText("--------------------------------\n");
 
+  (data.rows ?? []).forEach(pushRow);
+
   // 4. Bold ON for Total Row
   bytes.push(0x1b, 0x45, 0x01);
   const totalLabel = `TOTAL (${data.paymentMethod.toUpperCase()})`;
@@ -74,13 +86,14 @@ export function formatEscPosReceipt(data: ReceiptData): Uint8Array {
   const totalPad = Math.max(1, 32 - (totalLabel.length + totalVal.length));
   pushText(`${totalLabel}${" ".repeat(totalPad)}${totalVal}\n`);
   bytes.push(0x1b, 0x45, 0x00);
+  (data.cash ?? []).forEach(pushRow);
 
   pushText("--------------------------------\n");
 
   // 5. Center Align Footer
   bytes.push(0x1b, 0x61, 0x01);
   pushText(`${data.merchant.receiptFooter}\n`);
-  pushText("Powered by ZII POS SaaS\n");
+  pushText("Cantum OnePay\n");
 
   // 6. Paper Feed (4 lines) & Cut (GS V 0)
   pushText("\n\n\n\n");

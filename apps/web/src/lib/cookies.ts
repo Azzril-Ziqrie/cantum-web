@@ -4,15 +4,15 @@
 
 /**
  * Resolves the cookie domain scope.
- * In production (*.ziipos.com), returns ".ziipos.com" for cross-subdomain sharing.
+ * In production (*.onepay.test), returns ".onepay.test" for cross-subdomain sharing.
  * In local development (localhost / 127.0.0.1), returns undefined (host-only cookie).
  */
 export function getCookieDomain(): string | undefined {
   if (typeof window === "undefined") return undefined;
   const hostname = window.location.hostname;
 
-  if (hostname.endsWith("ziipos.com")) {
-    return ".ziipos.com";
+  if (hostname.endsWith("onepay.test")) {
+    return ".onepay.test";
   }
 
   return undefined;

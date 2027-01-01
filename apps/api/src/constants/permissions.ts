@@ -26,6 +26,13 @@ export const PERMISSIONS_CATALOG: PermissionDefinition[] = [
     category: "pos",
   },
 
+  {
+    code: "pos:shift_approve",
+    name: "Setujui Selisih Shift",
+    description: "Melihat laporan semua shift dan menyetujui selisih uang kas",
+    category: "pos",
+  },
+
   // 📦 Katalog Produk & Stok
   {
     code: "products:read",
@@ -108,6 +115,7 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, string[]> = {
     "pos:access",
     "pos:discount",
     "pos:void_tx",
+    "pos:shift_approve",
     "products:read",
     "products:create",
     "products:update",

@@ -16,6 +16,8 @@ model Tenant {
   address       String?
   receiptFooter String        @default("Terima kasih telah berbelanja!") @map("receipt_footer")
   status        String        @default("trial") // trial | active | expired | suspended
+  taxPercent     Decimal      @default(10) @map("tax_percent") @db.Decimal(5, 2) // PB1
+  servicePercent Decimal      @default(0) @map("service_percent") @db.Decimal(5, 2)
   createdAt     DateTime      @default(now()) @map("created_at")
 
   users         User[]
@@ -23,6 +25,7 @@ model Tenant {
   transactions  Transaction[]
   subscriptions Subscription[]
   roles         Role[]
+  shifts        Shift[]
 
   @@map("tenants")
 }
@@ -58,6 +61,7 @@ model User {
   tenant       Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   customRole   Role?         @relation(fields: [roleId], references: [id], onDelete: SetNull)
   transactions Transaction[]
+  shifts       Shift[]
 
   @@map("users")
 }
@@ -68,7 +72,9 @@ model Product {
   name      String
   price     Decimal  @db.Decimal(12, 2)
   stock     Int      @default(0)
-  isService Boolean  @default(false) @map("is_service")
+  isService Boolean  @default(false) @map("is_service") // true = dibuat saat dipesan, stok tidak dihitung
+  category  String   @default("Makanan")
+  options   String   @default("[]") // JSON [{name, price}] tambahan/topping
   createdAt DateTime @default(now()) @map("created_at")
 
   tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
@@ -85,10 +91,19 @@ model Transaction {
   totalAmount   Decimal           @map("total_amount") @db.Decimal(12, 2)
   paymentMethod String            @default("cash") @map("payment_method") // 'cash' | 'qris' | 'transfer'
   status        String            @default("completed") // 'completed' | 'cancelled'
+  shiftId       String?           @map("shift_id")
+  orderType     String            @default("dine_in") @map("order_type") // 'dine_in' | 'takeaway'
+  tableNumber   String?           @map("table_number")
+  note          String?
+  subtotal      Decimal           @default(0) @db.Decimal(12, 2)
+  serviceAmount Decimal           @default(0) @map("service_amount") @db.Decimal(12, 2)
+  taxAmount     Decimal           @default(0) @map("tax_amount") @db.Decimal(12, 2)
+  cashReceived  Decimal?          @map("cash_received") @db.Decimal(12, 2)
   createdAt     DateTime          @default(now()) @map("created_at")
 
   tenant        Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   user          User              @relation(fields: [userId], references: [id])
+  shift         Shift?            @relation(fields: [shiftId], references: [id], onDelete: SetNull)
   items         TransactionItem[]
 
   @@map("transactions")
@@ -102,6 +117,8 @@ model TransactionItem {
   price         Decimal     @db.Decimal(12, 2)
   qty           Int
   subtotal      Decimal     @db.Decimal(12, 2)
+  options       String      @default("[]") // JSON [{name, price}] yang dipilih
+  note          String?
 
   transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
 
@@ -158,4 +175,42 @@ model SubscriptionInvoice {
   subscription       Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
 
   @@map("subscription_invoices")
+}
+
+// Shift kasir: buka dengan modal awal, ditutup dengan hitung uang (klerek)
+model Shift {
+  id           String    @id @default(uuid())
+  tenantId     String    @map("tenant_id")
+  userId       String    @map("user_id")
+  status       String    @default("open") // 'open' | 'closed'
+  openingCash  Decimal   @map("opening_cash") @db.Decimal(12, 2)
+  openedAt     DateTime  @default(now()) @map("opened_at")
+  closedAt     DateTime? @map("closed_at")
+  countedCash  Decimal?  @map("counted_cash") @db.Decimal(12, 2)
+  expectedCash Decimal?  @map("expected_cash") @db.Decimal(12, 2)
+  difference   Decimal?  @db.Decimal(12, 2)
+  closingNote  String?   @map("closing_note")
+  approvedById String?   @map("approved_by_id")
+  approvedAt   DateTime? @map("approved_at")
+
+  tenant       Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user         User           @relation(fields: [userId], references: [id])
+  movements    CashMovement[]
+  transactions Transaction[]
+
+  @@index([tenantId, userId, status])
+  @@map("shifts")
+}
+
+model CashMovement {
+  id        String   @id @default(uuid())
+  shiftId   String   @map("shift_id")
+  type      String // 'in' | 'out'
+  amount    Decimal  @db.Decimal(12, 2)
+  reason    String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  shift     Shift    @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+
+  @@map("cash_movements")
 }

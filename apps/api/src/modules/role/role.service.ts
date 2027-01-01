@@ -1,4 +1,4 @@
-import { db } from "@zii/db";
+import { db } from "@onepay/db";
 import {
   DEFAULT_ROLE_PERMISSIONS,
   PERMISSIONS_CATALOG,
@@ -161,7 +161,9 @@ export class RoleService {
         code: cleanCode,
         description: input.description?.trim() || null,
         isSystem: false,
-        permissions: JSON.stringify(input.permissions || []),
+        permissions: JSON.stringify(
+          RoleService.allowedPermissions(input.permissions),
+        ),
       },
     });
 
@@ -197,7 +199,7 @@ export class RoleService {
             ? input.description?.trim() || null
             : undefined,
         permissions: input.permissions
-          ? JSON.stringify(input.permissions)
+          ? JSON.stringify(RoleService.allowedPermissions(input.permissions))
           : undefined,
       },
     });
@@ -269,6 +271,12 @@ export class RoleService {
     }
 
     return DEFAULT_ROLE_PERMISSIONS.cashier;
+  }
+
+  private static allowedPermissions(requested?: string[]): string[] {
+    return (requested ?? []).filter((p) =>
+      DEFAULT_ROLE_PERMISSIONS.owner.includes(p),
+    );
   }
 
   private static parsePermissions(permsJson: string): string[] {

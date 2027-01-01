@@ -16,7 +16,7 @@ describe("WhatsApp Receipt Formatter Unit Tests", () => {
   it("should format beautiful WhatsApp receipt message with Markdown styling", () => {
     const text = formatWhatsAppReceipt({
       merchant: {
-        name: "ZII Distro & Apparel Studio",
+        name: "OnePay Distro & Apparel Studio",
         phone: "081299887766",
         address: "Jl. Merdeka Raya No. 45",
         receiptFooter: "Terima kasih telah berbelanja!",
@@ -37,7 +37,7 @@ describe("WhatsApp Receipt Formatter Unit Tests", () => {
     });
 
     expect(text).toContain("*STRUK BUKTI PEMBAYARAN LUNAS*");
-    expect(text).toContain("*TOKO:* *ZII DISTRO & APPAREL STUDIO*");
+    expect(text).toContain("*TOKO:* *ONEPAY DISTRO & APPAREL STUDIO*");
     expect(text).toContain("*TOTAL BELANJA:*");
     expect(text).toContain("_Terima kasih telah berbelanja!_");
   });
@@ -45,7 +45,7 @@ describe("WhatsApp Receipt Formatter Unit Tests", () => {
   it("should generate valid wa.me URL with clean international phone number", () => {
     const url = generateWhatsAppReceiptUrl("081242163116", {
       merchant: {
-        name: "ZII Store",
+        name: "OnePay Store",
         phone: "0812345",
         address: "Jakarta",
         receiptFooter: "Simpan nota ini.",
@@ -64,6 +64,6 @@ describe("WhatsApp Receipt Formatter Unit Tests", () => {
     });
 
     expect(url.startsWith("https://wa.me/6281242163116?text=")).toBe(true);
-    expect(url).toContain("ZII%20STORE");
+    expect(url).toContain("ONEPAY%20STORE");
   });
 });

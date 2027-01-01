@@ -1,4 +1,4 @@
-import { db } from "@zii/db";
+import { db } from "@onepay/db";
 
 export interface UpdateTenantInput {
   name?: string;
@@ -6,6 +6,8 @@ export interface UpdateTenantInput {
   phone?: string;
   address?: string;
   receiptFooter?: string;
+  taxPercent?: number;
+  servicePercent?: number;
 }
 
 export interface CreateCashierInput {
@@ -132,12 +134,13 @@ export class TenantService {
 
     if (existing) {
       throw new Error(
-        `Email '${input.email}' sudah terdaftar pada sistem ZII POS.`,
+        `Email '${input.email}' sudah terdaftar pada sistem Cantum OnePay.`,
       );
     }
 
     // 3. Resolve role if roleId provided
-    let assignedRole = input.role || "cashier";
+    // Role dari input tidak dipercaya: hanya "cashier" atau role kustom milik toko ini.
+    let assignedRole = "cashier";
     let validRoleId: string | null = null;
 
     if (

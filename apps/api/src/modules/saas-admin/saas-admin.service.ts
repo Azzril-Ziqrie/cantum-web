@@ -1,5 +1,5 @@
-import { db } from "@zii/db";
-import type { SaaSMetrics } from "@zii/types";
+import { db } from "@onepay/db";
+import type { SaaSMetrics } from "@onepay/types";
 import { createPaginationMeta } from "../../utils/pagination";
 
 export interface GetTenantsQuery {

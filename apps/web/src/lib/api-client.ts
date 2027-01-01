@@ -6,8 +6,8 @@ export async function fetchApi<T>(
   endpoint: string,
   options?: RequestInit,
 ): Promise<T> {
-  const token = getCookie("zii_auth_token");
-  const tenantId = getCookie("zii_tenant_id") || "";
+  const token = getCookie("op_auth_token");
+  const tenantId = getCookie("op_tenant_id") || "";
 
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     headers: {

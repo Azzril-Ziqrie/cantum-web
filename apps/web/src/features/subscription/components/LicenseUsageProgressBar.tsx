@@ -79,7 +79,7 @@ export function LicenseUsageProgressBar({
             {usage?.isCashierLimitReached && (
               <Badge
                 variant="rose"
-                className="text-[9px] px-1.5 py-0 font-bold"
+                className="text-[11px] px-1.5 py-0 font-bold"
               >
                 Penuh
               </Badge>

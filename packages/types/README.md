@@ -1,4 +1,4 @@
-# ZII POS — Shared Types Package (`@zii/types`)
+# Cantum OnePay — Shared Types Package (`@onepay/types`)
 
 Package tipe data TypeScript terpusat yang dibagikan ke seluruh aplikasi di monorepo (`apps/web` dan `apps/api`).
 

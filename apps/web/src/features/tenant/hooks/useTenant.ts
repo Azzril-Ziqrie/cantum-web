@@ -1,7 +1,7 @@
 "use client";
 
+import type { Tenant } from "@onepay/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { Tenant } from "@zii/types";
 import { useAuth } from "../../auth/hooks/useAuth";
 import {
   TenantApiService,
@@ -24,7 +24,7 @@ export function useTenant() {
     onSuccess: (updatedTenant) => {
       queryClient.setQueryData(["tenant"], updatedTenant);
       queryClient.invalidateQueries({ queryKey: ["tenant"] });
-      localStorage.setItem("zii_tenant", JSON.stringify(updatedTenant));
+      localStorage.setItem("op_tenant", JSON.stringify(updatedTenant));
     },
   });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import type { TransactionItem } from "@zii/types";
+import type { TransactionItem } from "@onepay/types";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { formatRupiah } from "../../../lib/utils";
@@ -17,6 +17,9 @@ interface ThermalReceiptPrintPortalProps {
   cart: TransactionItem[];
   paymentMethod: string;
   totalAmount: number;
+  orderLabel?: string;
+  rows?: [string, number][];
+  cash?: [string, number][];
 }
 
 /**
@@ -28,6 +31,9 @@ export function ThermalReceiptPrintPortal({
   cart,
   paymentMethod,
   totalAmount,
+  orderLabel,
+  rows = [],
+  cash = [],
 }: ThermalReceiptPrintPortalProps) {
   const [isMounted, setIsMounted] = useState(false);
 
@@ -45,13 +51,14 @@ export function ThermalReceiptPrintPortal({
         </strong>
         <div>{merchant.address}</div>
         <div>Telp: {merchant.phone}</div>
+        <div>{orderLabel}</div>
         <div>--------------------------------</div>
       </div>
 
       <div style={{ marginBottom: "4px" }}>
         {cart.map((item) => (
           <div
-            key={item.productId}
+            key={item.id ?? item.productId}
             style={{
               display: "flex",
               justifyContent: "space-between",
@@ -73,6 +80,15 @@ export function ThermalReceiptPrintPortal({
           marginTop: "4px",
         }}
       >
+        {[...rows, ...cash].map(([label, amount]) => (
+          <div
+            key={label}
+            style={{ display: "flex", justifyContent: "space-between" }}
+          >
+            <span>{label}</span>
+            <span>{formatRupiah(amount)}</span>
+          </div>
+        ))}
         <div
           style={{
             display: "flex",
@@ -96,7 +112,7 @@ export function ThermalReceiptPrintPortal({
       >
         <div>{merchant.receiptFooter}</div>
         <div style={{ fontSize: "8px", marginTop: "4px", opacity: 0.8 }}>
-          Powered by ZII POS SaaS
+          Cantum OnePay
         </div>
       </div>
     </div>,

@@ -1,5 +1,5 @@
-import { db } from "@zii/db";
-import type { CreatePlanInput, UpdatePlanInput } from "@zii/types";
+import { db } from "@onepay/db";
+import type { CreatePlanInput, UpdatePlanInput } from "@onepay/types";
 
 export class PlanService {
   static async getActivePlans() {

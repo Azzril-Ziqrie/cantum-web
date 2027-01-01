@@ -33,8 +33,8 @@ export function OnboardingWizard() {
       {/* Header Branding */}
       <header className="flex flex-col items-center space-y-3 text-center">
         <img
-          src="/logo-zii-pos.png"
-          alt="ZII POS"
+          src="/logo.png"
+          alt="Cantum OnePay"
           className="h-28 w-auto object-contain"
         />
         <div className="space-y-1">

@@ -1,4 +1,4 @@
-# ZII POS — Product & Technical Requirement Document (PRD & TRD) v2.0 📄
+# Cantum OnePay — Product & Technical Requirement Document (PRD & TRD) v2.0 📄
 
 ![Product Name](https://img.shields.io/badge/Product-ZII_POS_SaaS_v2.0.0-0f172a?style=for-the-badge)
 ![Monorepo Architecture](https://img.shields.io/badge/Architecture-Bun_Monorepo_v2.0.0-emerald?style=for-the-badge)
@@ -8,11 +8,11 @@
 
 ## 📌 1. Executive Summary & Vision (v2.0.0 Commercial SaaS)
 
-**ZII POS v2.0.0** mentransformasi ZII POS dari aplikasi kasir internal menjadi **Platform Multi-Tenant SaaS Komersial Mandiri**. Platform ini memungkinkan merchant untuk mendaftar mandiri (*Self-Service Onboarding*), memilih/membeli paket langganan secara otomatis, dan mendapatkan subdomain toko sendiri (`toko.ziipos.com`) dengan tampilan 100% *Clean White-Label*.
+**Cantum OnePay v2.0.0** mentransformasi Cantum OnePay dari aplikasi kasir internal menjadi **Platform Multi-Tenant SaaS Komersial Mandiri**. Platform ini memungkinkan merchant untuk mendaftar mandiri (*Self-Service Onboarding*), memilih/membeli paket langganan secara otomatis, dan mendapatkan subdomain toko sendiri (`toko.onepay.test`) dengan tampilan 100% *Clean White-Label*.
 
 ### 🎯 Key Value Propositions v2.0:
 1. **Self-Service Merchant Onboarding:** Calon toko mendaftar, mengatur logo, dan memilih paket langganan dalam 3 langkah mudah.
-2. **Subdomain Custom Routing:** Setiap merchant mendapat subdomain terisolasi (e.g. `ziidistro.ziipos.com`).
+2. **Subdomain Custom Routing:** Setiap merchant mendapat subdomain terisolasi (e.g. `kopisenja.onepay.test`).
 3. **Dynamic SaaS Package CRUD:** Founders (*Zaqi, Isyadi, Ilham*) dapat mengatur nama paket, harga promo, batas kasir, dan fitur secara dinamis dari portal Super Admin.
 4. **Automated Auto-Billing Payment Gateway:** Pembelian & perpanjangan lisensi terverifikasi otomatis 24/7 via Webhook Midtrans/Xendit.
 5. **Super Admin SaaS Portal (`/saas-admin`):** Dashboard pemantauan total merchant, Monthly Recurring Revenue (MRR), & kontrol lisensi toko.
@@ -26,7 +26,7 @@ Skema database diperluas dengan **3 Tabel Baru (`Plan`, `Subscription`, `Invoice
 ```prisma
 model Tenant {
   id            String        @id @default(uuid())
-  subdomain     String?       @unique // e.g. "ziidistro" -> ziidistro.ziipos.com
+  subdomain     String?       @unique // e.g. "kopisenja" -> kopisenja.onepay.test
   name          String
   logoUrl       String?
   phone         String?
@@ -131,11 +131,11 @@ Seluruh endpoint baru didaftarkan secara konsisten di bawah prefix `/api/v1/`:
 - [x] Implementasi Merchant Subscription Billing Page (`/settings/billing` — Status Lisensi & Tombol Checkout Upgrade).
 
 ### ⚡ Ilham (Fullstack Lead — Auth Subdomain, Trial Guard & Invoice Lead)
-- [x] Implementasi Subdomain Rewrite Middleware (`proxy.ts`) untuk `toko.ziipos.com`.
+- [x] Implementasi Subdomain Rewrite Middleware (`proxy.ts`) untuk `toko.onepay.test`.
 - [x] Implementasi Subdomain Auth Context & JWT Cookie Isolation.
 - [x] Implementasi Trial Period Expiry Guard Middleware (Blokir akses kasir otomatis jika lisensi habis).
 - [x] Implementasi PDF Invoice Generator & Email Handler untuk Notifikasi Pembayaran.
 
 
 ---
-*Official ZII POS v2.0.0 PRD & TRD Document Approved by Founders (Zaqi, Isyadi, Ilham).*
+*Official Cantum OnePay v2.0.0 PRD & TRD Document Approved by Founders (Zaqi, Isyadi, Ilham).*

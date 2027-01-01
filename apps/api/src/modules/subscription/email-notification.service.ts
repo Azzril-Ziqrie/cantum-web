@@ -38,12 +38,12 @@ export class EmailNotificationService {
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Bukti Pembayaran Langganan ZII POS</title>
+  <title>Bukti Pembayaran Langganan Cantum OnePay</title>
 </head>
 <body style="font-family: Arial, sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; padding: 24px;">
   <div style="max-width: 600px; margin: 0 auto; background-color: #1e293b; border-radius: 12px; padding: 32px; border: 1px solid #334155;">
     <div style="text-align: center; margin-bottom: 24px;">
-      <h1 style="color: #10b981; margin: 0; font-size: 24px;">ZII POS SaaS</h1>
+      <h1 style="color: #10b981; margin: 0; font-size: 24px;">Cantum OnePay SaaS</h1>
       <p style="color: #94a3b8; font-size: 14px; margin-top: 4px;">Konfirmasi Pembayaran & Aktivasi Lisensi</p>
     </div>
 
@@ -63,7 +63,7 @@ export class EmailNotificationService {
       </tr>
       <tr>
         <td style="padding: 8px 0; color: #94a3b8;">Subdomain Toko</td>
-        <td style="padding: 8px 0; color: #10b981; font-weight: bold; text-align: right;">${data.tenantSubdomain || "-"}.ziipos.com</td>
+        <td style="padding: 8px 0; color: #10b981; font-weight: bold; text-align: right;">${data.tenantSubdomain || "-"}.onepay.test</td>
       </tr>
       <tr>
         <td style="padding: 8px 0; color: #94a3b8;">Paket Langganan</td>
@@ -84,7 +84,7 @@ export class EmailNotificationService {
     </p>
 
     <div style="text-align: center; margin-top: 32px; border-top: 1px solid #334155; padding-top: 20px;">
-      <p style="color: #64748b; font-size: 12px; margin: 0;">&copy; ${new Date().getFullYear()} ZII POS Commercial SaaS. All rights reserved.</p>
+      <p style="color: #64748b; font-size: 12px; margin: 0;">&copy; ${new Date().getFullYear()} Cantum OnePay Commercial SaaS. All rights reserved.</p>
     </div>
   </div>
 </body>
@@ -115,8 +115,8 @@ export class EmailNotificationService {
         expiresAt: input.expiresAt,
       });
 
-    const attachmentName = `Invoice_ZII_${input.invoiceId.slice(0, 8).toUpperCase()}.pdf`;
-    const subject = `[ZII POS] Konfirmasi Pembayaran & Faktur Lisensi #${input.invoiceId.slice(0, 8).toUpperCase()} - ${input.tenantName}`;
+    const attachmentName = `Invoice_OnePay_${input.invoiceId.slice(0, 8).toUpperCase()}.pdf`;
+    const subject = `[Cantum OnePay] Konfirmasi Pembayaran & Faktur Lisensi #${input.invoiceId.slice(0, 8).toUpperCase()} - ${input.tenantName}`;
 
     // Simulation / Integration logger
     console.log(

@@ -93,7 +93,7 @@ export function TransactionHistoryView() {
     link.setAttribute("href", url);
     link.setAttribute(
       "download",
-      `Laporan_Transaksi_ZII_POS_${new Date().toISOString().split("T")[0]}.csv`,
+      `Laporan_Transaksi_OnePay_${new Date().toISOString().split("T")[0]}.csv`,
     );
     document.body.appendChild(link);
     link.click();
@@ -110,7 +110,7 @@ export function TransactionHistoryView() {
             <h1 className="text-2xl font-extrabold text-slate-900">
               Riwayat Transaksi & Laporan Omset POS
             </h1>
-            <Badge variant="blue" className="text-[10px] font-bold uppercase">
+            <Badge variant="blue" className="text-[11px] font-bold uppercase">
               Laporan Penjualan
             </Badge>
           </div>
@@ -254,7 +254,7 @@ export function TransactionHistoryView() {
                           {tx.customerName || "Umum"}
                         </span>
                         {tx.customerPhone && (
-                          <span className="text-[10px] text-slate-400 block font-mono">
+                          <span className="text-[11px] text-slate-400 block font-mono">
                             {tx.customerPhone}
                           </span>
                         )}
@@ -269,7 +269,7 @@ export function TransactionHistoryView() {
                                 ? "blue"
                                 : "amber"
                           }
-                          className="text-[10px] font-extrabold uppercase flex items-center gap-1 w-fit"
+                          className="text-[11px] font-extrabold uppercase flex items-center gap-1 w-fit"
                         >
                           {tx.paymentMethod === "cash" && (
                             <Banknote className="h-3 w-3" />

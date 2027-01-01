@@ -1,6 +1,6 @@
 # 🚀 DEVELOPER TASK HANDOVER: INTEGRASI FRONTEND MERCHANT BILLING & SAAS SUBSCRIPTION
 
-Dokumen ini ditujukan sebagai **panduan teknis lengkap (*step-by-step developer task*)** untuk developer frontend yang akan mengintegrasikan halaman **Billing & Lisensi Toko (`/settings/billing`)** dengan Backend API ZII POS yang sudah selesai 100% di branch `main`.
+Dokumen ini ditujukan sebagai **panduan teknis lengkap (*step-by-step developer task*)** untuk developer frontend yang akan mengintegrasikan halaman **Billing & Lisensi Toko (`/settings/billing`)** dengan Backend API Cantum OnePay yang sudah selesai 100% di branch `main`.
 
 ---
 
@@ -171,7 +171,7 @@ Jalankan di terminal root:
 bun test
 
 # 2. Pastikan build Next.js sukses tanpa error TypeScript
-bun --filter '@zii/web' build
+bun --filter '@onepay/web' build
 ```
 
 ---

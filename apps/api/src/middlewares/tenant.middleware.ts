@@ -1,4 +1,4 @@
-import { db } from "@zii/db";
+import { db } from "@onepay/db";
 import type { NextFunction, Request, Response } from "express";
 import { ApiResponse } from "../utils/api-response";
 

@@ -1,4 +1,4 @@
-import { db } from "@zii/db";
+import { db } from "@onepay/db";
 import jwt from "jsonwebtoken";
 import { env } from "../../config/env";
 import { RoleService } from "../role/role.service";

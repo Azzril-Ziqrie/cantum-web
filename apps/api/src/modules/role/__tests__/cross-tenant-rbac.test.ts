@@ -42,7 +42,7 @@ const mockRolesStore: MockRoleItem[] = [
   },
 ];
 
-mock.module("@zii/db", () => ({
+mock.module("@onepay/db", () => ({
   db: {
     role: {
       findMany: async (args: { where: { tenantId: string } }) => {

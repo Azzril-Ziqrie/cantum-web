@@ -1,69 +1,58 @@
-import type { Product, TransactionItem } from "@zii/types";
+import type { Product, ProductOption, TransactionItem } from "@onepay/types";
 import { useState } from "react";
+import { lineKey } from "../utils/cart";
 
 export function useCart() {
   const [cart, setCart] = useState<TransactionItem[]>([]);
 
-  const addToCart = (product: Product) => {
-    setCart((prevCart) => {
-      const existing = prevCart.find((item) => item.productId === product.id);
-      if (existing) {
-        return prevCart.map((item) =>
-          item.productId === product.id
-            ? {
-                ...item,
-                qty: item.qty + 1,
-                subtotal: (item.qty + 1) * item.price,
-              }
-            : item,
+  const addToCart = (
+    product: Product,
+    options: ProductOption[] = [],
+    note = "",
+  ) => {
+    const price = product.price + options.reduce((s, o) => s + o.price, 0);
+    const key = lineKey({ productId: product.id, options, note });
+    setCart((prev) => {
+      if (prev.some((i) => lineKey(i) === key)) {
+        return prev.map((i) =>
+          lineKey(i) === key
+            ? { ...i, qty: i.qty + 1, subtotal: (i.qty + 1) * i.price }
+            : i,
         );
       }
       return [
-        ...prevCart,
+        ...prev,
         {
           productId: product.id,
           productName: product.name,
-          price: product.price,
+          price,
           qty: 1,
-          subtotal: product.price,
+          subtotal: price,
+          options,
+          note,
         },
       ];
     });
   };
 
-  const updateQty = (productId: string, delta: number) => {
-    setCart(
-      (prevCart) =>
-        prevCart
-          .map((item) => {
-            if (item.productId === productId) {
-              const newQty = item.qty + delta;
-              return newQty > 0
-                ? { ...item, qty: newQty, subtotal: newQty * item.price }
-                : null;
-            }
-            return item;
-          })
-          .filter(Boolean) as TransactionItem[],
+  const updateQty = (key: string, delta: number) => {
+    setCart((prev) =>
+      prev
+        .map((i) =>
+          lineKey(i) === key
+            ? { ...i, qty: i.qty + delta, subtotal: (i.qty + delta) * i.price }
+            : i,
+        )
+        .filter((i) => i.qty > 0),
     );
   };
 
-  const removeFromCart = (productId: string) => {
-    setCart((prev) => prev.filter((item) => item.productId !== productId));
+  const removeFromCart = (key: string) => {
+    setCart((prev) => prev.filter((i) => lineKey(i) !== key));
   };
 
   const clearCart = () => setCart([]);
-
-  const totalAmount = cart.reduce((sum, item) => sum + item.subtotal, 0);
   const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
 
-  return {
-    cart,
-    addToCart,
-    updateQty,
-    removeFromCart,
-    clearCart,
-    totalAmount,
-    totalQty,
-  };
+  return { cart, addToCart, updateQty, removeFromCart, clearCart, totalQty };
 }

@@ -76,7 +76,7 @@ export function TenantDetailUsersTable({
                             ? "purple"
                             : "blue"
                       }
-                      className="text-[10px] uppercase font-bold"
+                      className="text-[11px] uppercase font-bold"
                     >
                       {user.role}
                     </Badge>

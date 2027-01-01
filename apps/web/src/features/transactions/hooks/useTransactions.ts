@@ -1,7 +1,7 @@
 "use client";
 
+import type { Transaction } from "@onepay/types";
 import { useQuery } from "@tanstack/react-query";
-import type { Transaction } from "@zii/types";
 import {
   type PaginatedTransactionsResponse,
   TransactionApiService,

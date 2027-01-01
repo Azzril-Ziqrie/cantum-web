@@ -38,7 +38,7 @@ export function RestrictedAccessView({
     <main className="flex h-full min-h-[80vh] w-full flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
       <Card className="w-full max-w-lg rounded-3xl border border-rose-200/80 bg-white shadow-xl shadow-rose-500/5 overflow-hidden">
         {/* Top Decorative Banner */}
-        <header className="relative bg-linear-to-b from-rose-50 to-white p-8 text-center border-b border-rose-100/60 space-y-4">
+        <header className="relative bg-gradient-to-b from-rose-50 to-white p-8 text-center border-b border-rose-100/60 space-y-4">
           <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-rose-100/80 border border-rose-200 shadow-inner">
             <ShieldAlert className="h-10 w-10 text-rose-600 animate-in zoom-in-50 duration-300" />
             <div className="absolute -top-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-rose-600 text-white shadow-sm">
@@ -49,7 +49,7 @@ export function RestrictedAccessView({
           <div className="space-y-1.5">
             <Badge
               variant="rose"
-              className="font-extrabold uppercase text-[10px] tracking-wider px-3 py-0.5"
+              className="font-extrabold uppercase text-[11px] tracking-wider px-3 py-0.5"
             >
               Akses Dibatasi
             </Badge>
@@ -102,7 +102,7 @@ export function RestrictedAccessView({
                   {permissionList.map((perm) => (
                     <span
                       key={perm}
-                      className="text-[10px] font-mono font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-md"
+                      className="text-[11px] font-mono font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-md"
                     >
                       {perm}
                     </span>
@@ -133,7 +133,7 @@ export function RestrictedAccessView({
               </Link>
 
               <a
-                href="https://wa.me/6285292677431?text=Halo%20Admin%20Toko%2C%20saya%20memerlukan%20tambahan%20wewenang%20akses%20di%20ZII%20POS..."
+                href={`https://wa.me/${process.env.NEXT_PUBLIC_SUPPORT_WA ?? ""}?text=Halo%20Admin%20Toko%2C%20saya%20memerlukan%20tambahan%20wewenang%20akses.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block"

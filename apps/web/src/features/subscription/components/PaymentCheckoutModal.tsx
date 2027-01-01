@@ -118,7 +118,7 @@ export function PaymentCheckoutModal({
             <div className="space-y-1">
               <Badge
                 variant="emerald"
-                className="text-[10px] font-extrabold uppercase"
+                className="text-[11px] font-extrabold uppercase"
               >
                 QRIS Pembayaran Instant
               </Badge>
@@ -184,7 +184,7 @@ export function PaymentCheckoutModal({
         <div className="flex items-center justify-between border-t border-slate-100 pt-3">
           <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-            <span>Transaksi 100% Aman & Terenkripsi</span>
+            <span>Pembayaran paket langganan</span>
           </div>
 
           <Button

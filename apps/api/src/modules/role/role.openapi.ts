@@ -64,7 +64,7 @@ export const UpdateRoleBodySchema = z
 registry.registerPath({
   method: "get",
   path: "/api/v1/roles/permissions-catalog",
-  summary: "Ambil Katalog Izin Granular Resmi Sistem ZII POS",
+  summary: "Ambil Katalog Izin Granular Resmi Sistem Cantum OnePay",
   tags: ["Roles & Permissions (RBAC)"],
   responses: {
     200: {

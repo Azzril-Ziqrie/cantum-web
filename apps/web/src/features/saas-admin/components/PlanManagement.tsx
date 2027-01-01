@@ -30,7 +30,7 @@ export function PlanManagement() {
   return (
     <div className="space-y-6">
       {/* Super Admin Plan Banner */}
-      <Card className="rounded-2xl border border-purple-200/60 bg-linear-to-r from-purple-50/70 via-white to-slate-50 p-6 shadow-xs">
+      <Card className="rounded-2xl border border-purple-200/60 bg-gradient-to-r from-purple-50/70 via-white to-slate-50 p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">

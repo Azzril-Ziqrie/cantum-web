@@ -42,14 +42,14 @@ export function RoleCard({
               {role.isSystem ? (
                 <Badge
                   variant="slate"
-                  className="text-[10px] uppercase font-bold bg-slate-200 text-slate-700"
+                  className="text-[11px] uppercase font-bold bg-slate-200 text-slate-700"
                 >
                   Sistem
                 </Badge>
               ) : (
                 <Badge
                   variant="emerald"
-                  className="text-[10px] uppercase font-bold bg-emerald-100 text-emerald-800"
+                  className="text-[11px] uppercase font-bold bg-emerald-100 text-emerald-800"
                 >
                   Kustom
                 </Badge>

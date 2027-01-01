@@ -1,6 +1,6 @@
 "use client";
 
-import type { Product } from "@zii/types";
+import type { Product } from "@onepay/types";
 import { useReducer } from "react";
 import { usePosProducts } from "../../pos/hooks/usePosProducts";
 import { useProductMutations } from "./useProductMutations";

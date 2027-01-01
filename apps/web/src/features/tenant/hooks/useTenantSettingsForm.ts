@@ -24,6 +24,8 @@ export function useTenantSettingsForm() {
       phone: "",
       address: "",
       receiptFooter: "",
+      taxPercent: 10,
+      servicePercent: 0,
     },
   });
 
@@ -37,6 +39,8 @@ export function useTenantSettingsForm() {
         logoUrl: tenant.logoUrl || "",
         phone: tenant.phone || "",
         address: tenant.address || "",
+        taxPercent: Number(tenant.taxPercent ?? 10),
+        servicePercent: Number(tenant.servicePercent ?? 0),
         receiptFooter: tenant.receiptFooter || "Terima kasih telah berbelanja!",
       });
     }
@@ -53,6 +57,8 @@ export function useTenantSettingsForm() {
         phone: data.phone,
         address: data.address,
         receiptFooter: data.receiptFooter,
+        taxPercent: data.taxPercent,
+        servicePercent: data.servicePercent,
       });
       const msg = "Pengaturan White-Label Merchant berhasil disimpan!";
       setSuccessMsg(msg);

@@ -4,8 +4,8 @@ import { SaaSAdminService } from "@/modules/saas-admin/saas-admin.service";
 const mockTenants = [
   {
     id: "t-1",
-    name: "ZII Distro",
-    subdomain: "ziidistro",
+    name: "OnePay Distro",
+    subdomain: "kopisenja",
     status: "active",
     logoUrl: null,
     phone: "081299887766",
@@ -16,7 +16,7 @@ const mockTenants = [
       {
         id: "u-1",
         name: "Owner Distro",
-        email: "owner@zii.id",
+        email: "owner@onepay.test",
         role: "owner",
         createdAt: new Date(),
         customRole: null,
@@ -55,8 +55,8 @@ const mockTenants = [
   },
   {
     id: "t-2",
-    name: "ZII Barber",
-    subdomain: "ziibarber",
+    name: "OnePay Barber",
+    subdomain: "warungbu",
     status: "trial",
     logoUrl: null,
     phone: "081987654321",
@@ -102,7 +102,7 @@ const mockTenants = [
   },
 ];
 
-mock.module("@zii/db", () => ({
+mock.module("@onepay/db", () => ({
   db: {
     tenant: {
       count: async (args?: { where?: { status?: string } }) => {
@@ -191,8 +191,8 @@ describe("SaaSAdminService Unit Tests", () => {
     const detail = await SaaSAdminService.getTenantDetail("t-1");
 
     expect(detail.id).toBe("t-1");
-    expect(detail.name).toBe("ZII Distro");
-    expect(detail.subdomain).toBe("ziidistro");
+    expect(detail.name).toBe("OnePay Distro");
+    expect(detail.subdomain).toBe("kopisenja");
     expect(detail.totalUsers).toBe(3);
     expect(detail.totalProducts).toBe(15);
     expect(detail.totalTransactions).toBe(40);
